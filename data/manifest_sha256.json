@@ -1,0 +1,480 @@
+{
+  "generated_utc": "2026-12-17T23:08:14.342690+00:00",
+  "start_requested": "1998-01-01",
+  "end_requested": "2026-12-18",
+  "files": {
+    "etfs/SPY.csv": {
+      "source": "yfinance:SPY",
+      "description": "US Large-Cap Equity (S&P 500)",
+      "rows": 7285,
+      "start": "1998-01-02",
+      "end": "2026-12-17",
+      "sha256": "4d722b3a2fa2208c52bc05d02667bf9e614961425fa2bd04ac0b28e393cc7995"
+    },
+    "etfs/QQQ.csv": {
+      "source": "yfinance:QQQ",
+      "description": "US Growth / Tech Equity (Nasdaq 100)",
+      "rows": 6988,
+      "start": "1999-03-10",
+      "end": "2026-12-17",
+      "sha256": "312435877b0b6a51610288a2bb6598ee4c24e95a71c0d4f84fca4284839e798b"
+    },
+    "etfs/IWM.csv": {
+      "source": "yfinance:IWM",
+      "description": "US Small-Cap Equity (Russell 2000)",
+      "rows": 6680,
+      "start": "2000-05-26",
+      "end": "2026-12-17",
+      "sha256": "d431b039b68e0da62918cfa572a0ec17d4c0fedf0c7cd6771685b5b6eaadab23"
+    },
+    "etfs/EFA.csv": {
+      "source": "yfinance:EFA",
+      "description": "Developed ex-US Equity (MSCI EAFE)",
+      "rows": 6365,
+      "start": "2001-08-27",
+      "end": "2026-12-17",
+      "sha256": "1afd8b3414cce225bced0c947055e951544a1a4849cd3a8bd342225ccc4da500"
+    },
+    "etfs/EEM.csv": {
+      "source": "yfinance:EEM",
+      "description": "Emerging Markets Equity (MSCI EM)",
+      "rows": 5959,
+      "start": "2003-04-14",
+      "end": "2026-12-17",
+      "sha256": "bcb0c5232eb1ecf9d38795fe129f50c08197f89105f6bbce0b99de2c5471ad09"
+    },
+    "etfs/VNQ.csv": {
+      "source": "yfinance:VNQ",
+      "description": "US Real Estate (REITs)",
+      "rows": 5591,
+      "start": "2004-09-29",
+      "end": "2026-12-17",
+      "sha256": "c605c66b7cbdca9239070782ed24dcfea952e1837e6058f25f7f5322abe43962"
+    },
+    "etfs/TLT.csv": {
+      "source": "yfinance:TLT",
+      "description": "US Long-Term Treasury (20+Y)",
+      "rows": 6137,
+      "start": "2002-07-30",
+      "end": "2026-12-17",
+      "sha256": "3cf467aabe0668f730680e23d91c273a55511e045a1b8860e0eb3722856b14ac"
+    },
+    "etfs/IEF.csv": {
+      "source": "yfinance:IEF",
+      "description": "US Intermediate Treasury (7-10Y)",
+      "rows": 6137,
+      "start": "2002-07-30",
+      "end": "2026-12-17",
+      "sha256": "112a31f28cf2107020e236e7f46ea5d1bd68c0314fcef0d201f4e287c97b1b6d"
+    },
+    "etfs/SHY.csv": {
+      "source": "yfinance:SHY",
+      "description": "US Short-Term Treasury (1-3Y)",
+      "rows": 6137,
+      "start": "2002-07-30",
+      "end": "2026-12-17",
+      "sha256": "87f1a1f4efe84af9d2f3985095c6ca2057fac4710fd831a476adf850d97d636f"
+    },
+    "etfs/TIP.csv": {
+      "source": "yfinance:TIP",
+      "description": "US Inflation-Protected Treasury (TIPS)",
+      "rows": 5795,
+      "start": "2003-12-05",
+      "end": "2026-12-17",
+      "sha256": "8ad7ea4a45ae9ddd97b9d82365d240508902d016344b4d69063914109d2067f2"
+    },
+    "etfs/LQD.csv": {
+      "source": "yfinance:LQD",
+      "description": "US Investment-Grade Corporate Credit",
+      "rows": 6137,
+      "start": "2002-07-30",
+      "end": "2026-12-17",
+      "sha256": "e1b00f4051643fe9b64a1b146b8dc9319d9931feceae71d74002e7b5012899a7"
+    },
+    "etfs/HYG.csv": {
+      "source": "yfinance:HYG",
+      "description": "US High-Yield Corporate Credit",
+      "rows": 4955,
+      "start": "2007-04-11",
+      "end": "2026-12-17",
+      "sha256": "8049510ddb8e4a7e2376d8348da86ab4100723ba2851145e13061442a55ad20e"
+    },
+    "etfs/GLD.csv": {
+      "source": "yfinance:GLD",
+      "description": "Gold Bullion",
+      "rows": 5555,
+      "start": "2004-11-18",
+      "end": "2026-12-17",
+      "sha256": "2adb128807f73648f7e2eb9ab74f437ab7b6e9ef55bae68220667fcfb2ce5588"
+    },
+    "etfs/SLV.csv": {
+      "source": "yfinance:SLV",
+      "description": "Silver Bullion",
+      "rows": 5193,
+      "start": "2006-04-28",
+      "end": "2026-12-17",
+      "sha256": "244d9584478c629bc0e1e4dd106c4fefa39165c68514116008cafde74b815e30"
+    },
+    "etfs/DBC.csv": {
+      "source": "yfinance:DBC",
+      "description": "Broad Commodities Basket",
+      "rows": 5250,
+      "start": "2006-02-06",
+      "end": "2026-12-17",
+      "sha256": "9391968c992509fbcd96716e84943d95f39ff702a32f8923823575053197e148"
+    },
+    "etfs/USO.csv": {
+      "source": "yfinance:USO",
+      "description": "WTI Crude Oil",
+      "rows": 5206,
+      "start": "2006-04-10",
+      "end": "2026-12-17",
+      "sha256": "3a5a949df21200fba41e58dc3c31a237b3c3f14830dc63df40d3beba6de40aff"
+    },
+    "etfs/FXE.csv": {
+      "source": "yfinance:FXE",
+      "description": "Euro Currency Trust",
+      "rows": 5287,
+      "start": "2005-12-12",
+      "end": "2026-12-17",
+      "sha256": "d9c6ed08e4c0094e95862f0b2caf003f1962735cb3f0798c877cdef3b3811e21"
+    },
+    "etfs/UUP.csv": {
+      "source": "yfinance:UUP",
+      "description": "US Dollar Index Bullish",
+      "rows": 4983,
+      "start": "2007-03-01",
+      "end": "2026-12-17",
+      "sha256": "45f96de505ae02f833a39a1e15a211f153226b0dcf586981c043463971051ace"
+    },
+    "etfs/BIL.csv": {
+      "source": "yfinance:BIL",
+      "description": "US 1-3M Treasury Bill ETF",
+      "rows": 4921,
+      "start": "2007-05-30",
+      "end": "2026-12-17",
+      "sha256": "90737b004033aa7f9141fa31b767c8b493196b476d0cedc17ee88654dedfbd16"
+    },
+    "etfs/XLB.csv": {
+      "source": "yfinance:XLB",
+      "description": "US Materials Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "52afe89c77574bdc74b9984118edd75990bd1c9a11fcbd36bbe881336166d70b"
+    },
+    "etfs/XLE.csv": {
+      "source": "yfinance:XLE",
+      "description": "US Energy Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "f42792f4d9fcd3d3b6ebfbb14636f7e6f73228edaf7f9a6b2c97cf301560a5f2"
+    },
+    "etfs/XLF.csv": {
+      "source": "yfinance:XLF",
+      "description": "US Financials Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "52fdd07c0109300825ad776339760d689bb5b2b16dd32d6d2a5f3638ccae125a"
+    },
+    "etfs/XLI.csv": {
+      "source": "yfinance:XLI",
+      "description": "US Industrials Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "ff9078c7520777e6dd1fb07a2a4a3a986cb6dc1cd7fa01c147892ace8192e934"
+    },
+    "etfs/XLK.csv": {
+      "source": "yfinance:XLK",
+      "description": "US Technology Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "8b148a27c51ccdccf71d0534566c98480dffb0c3fe560421253d822f2e804c9d"
+    },
+    "etfs/XLP.csv": {
+      "source": "yfinance:XLP",
+      "description": "US Consumer Staples Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "3e5ec2382e2a770dced587522f39a77287f675d6edc3676235ba93d11293dacb"
+    },
+    "etfs/XLU.csv": {
+      "source": "yfinance:XLU",
+      "description": "US Utilities Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "4204488138a3d441b663137c14de57ef31f6ac3c0adeb58edc83aa43ebf03ab5"
+    },
+    "etfs/XLV.csv": {
+      "source": "yfinance:XLV",
+      "description": "US Health Care Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "32a21b97702fa39bd920b2c41928ff0e969fec9b6ae8e58e915f8b6ff54b09a9"
+    },
+    "etfs/XLY.csv": {
+      "source": "yfinance:XLY",
+      "description": "US Consumer Discretionary Sector",
+      "rows": 7040,
+      "start": "1998-12-22",
+      "end": "2026-12-17",
+      "sha256": "efd83c1301bbd63df453cfefc4dba0a3bf6d96f42200443c7006f1f0bc0ce13d"
+    },
+    "etfs/IDX_VIX.csv": {
+      "source": "yfinance:^VIX",
+      "description": "CBOE Volatility Index (30d)",
+      "rows": 7288,
+      "start": "1998-01-02",
+      "end": "2026-12-17",
+      "sha256": "4348b6f417e63244bdaeb01ad6c27822cd986a2f82004caf45832fc9ab9c5bf7"
+    },
+    "etfs/IDX_VIX3M.csv": {
+      "source": "yfinance:^VIX3M",
+      "description": "CBOE 3-Month Volatility Index (93d)",
+      "rows": 5139,
+      "start": "2006-07-17",
+      "end": "2026-12-17",
+      "sha256": "c59e43f5a5acee7d9e99b107061288f42fb3148f0d1ca6b206fd45fcd4d48470"
+    },
+    "etfs/IDX_MOVE.csv": {
+      "source": "yfinance:^MOVE",
+      "description": "ICE BofA MOVE Bond Volatility Index",
+      "rows": 5959,
+      "start": "2002-11-12",
+      "end": "2026-12-17",
+      "sha256": "82b136f13101085adef0777c6afc84fde040e0c0ce548ece87fe235ca48b8859"
+    },
+    "etfs/IDX_GSPC.csv": {
+      "source": "yfinance:^GSPC",
+      "description": "S&P 500 Price Index",
+      "rows": 7285,
+      "start": "1998-01-02",
+      "end": "2026-12-17",
+      "sha256": "71299708b77ae501094bc9a5c85d06332a82955027bb70602d3ccca12caebff4"
+    },
+    "fred/DGS10.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "description": "10-Year Treasury Constant Maturity Rate (%)",
+      "rows": 16947,
+      "valid_rows": 16224,
+      "start": "1962-01-02",
+      "end": "2026-12-16",
+      "sha256": "722be32b6f7970cc3979627d683635a14036d115f7103d82dee30e6b1cec2a04"
+    },
+    "fred/DGS2.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+      "description": "2-Year Treasury Constant Maturity Rate (%)",
+      "rows": 13187,
+      "valid_rows": 12632,
+      "start": "1976-06-01",
+      "end": "2026-12-16",
+      "sha256": "3aa7cee9939e173eaa427f5587ccefd7393daf77d06ecd1c6f6182f370d8b697"
+    },
+    "fred/DGS3MO.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+      "description": "3-Month Treasury Constant Maturity Rate (%)",
+      "rows": 11817,
+      "valid_rows": 11322,
+      "start": "1981-09-01",
+      "end": "2026-12-16",
+      "sha256": "14b92f7e6e90ae6b11ee38915c4f34032389ac4fa25fc8eb19f823ef3b00c872"
+    },
+    "fred/DTB3.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+      "description": "3-Month Treasury Bill Secondary Market Rate (%)",
+      "rows": 19033,
+      "valid_rows": 18230,
+      "start": "1954-01-04",
+      "end": "2026-12-16",
+      "sha256": "58a3340fdafe1c7427651c0a7c4deee71b538171e28c978a7fcd82317b48230b"
+    },
+    "fred/T10Y2Y.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
+      "description": "10-Year Minus 2-Year Treasury Spread (%)",
+      "rows": 13188,
+      "valid_rows": 12633,
+      "start": "1976-06-01",
+      "end": "2026-12-17",
+      "sha256": "9c116fb384dec752042a04bbd247da71021d61ce19f72da1ba6356df0518fc52"
+    },
+    "fred/T10Y3M.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
+      "description": "10-Year Minus 3-Month Treasury Spread (%)",
+      "rows": 11729,
+      "valid_rows": 11242,
+      "start": "1982-01-04",
+      "end": "2026-12-17",
+      "sha256": "a75bb89c8dd1da4d1628e60465ed2859171bfbeaf71b833b36b8dee29044a8d4"
+    },
+    "fred/T10YIE.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE",
+      "description": "10-Year Breakeven Inflation Rate (%)",
+      "rows": 6251,
+      "valid_rows": 5994,
+      "start": "2003-01-02",
+      "end": "2026-12-17",
+      "sha256": "f350660e1a28ac6ddc898333307fda1e0cd751e54c788da900165850e691df12"
+    },
+    "fred/DFII10.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
+      "description": "10-Year Treasury Inflation-Indexed Real Yield (%)",
+      "rows": 6250,
+      "valid_rows": 5993,
+      "start": "2003-01-02",
+      "end": "2026-12-16",
+      "sha256": "58b3a3a2267a2db48a1e9a70e0604d2932a9b812f495d070966d51cdd5f235e5"
+    },
+    "fred/BAMLH0A0HYM2.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+      "description": "ICE BofA US High Yield Index OAS (%)",
+      "rows": 794,
+      "valid_rows": 786,
+      "start": "2023-12-18",
+      "end": "2026-12-16",
+      "sha256": "2948bb9f44ca530ca8634e9d08dbb8a4cb3935c0ad06e2f6236c6498f4b64ede"
+    },
+    "fred/BAMLC0A0CM.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM",
+      "description": "ICE BofA US Corporate IG Index OAS (%)",
+      "rows": 794,
+      "valid_rows": 785,
+      "start": "2023-12-18",
+      "end": "2026-12-16",
+      "sha256": "18cc53730b96222fbe48a7375a92a0f479cfddd39695695a39831af641266658"
+    },
+    "fred/DTWEXBGS.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "description": "Nominal Broad US Dollar Index",
+      "rows": 5465,
+      "valid_rows": 5250,
+      "start": "2006-01-02",
+      "end": "2026-12-11",
+      "sha256": "5ab4da850b3dd4ce24058cfc40886472290c57e39a872d5046f38e6a7f1b5bdf"
+    },
+    "french_factors/ff5_daily.csv": {
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+      "rows": 15940,
+      "columns": [
+        "Mkt-RF",
+        "SMB",
+        "HML",
+        "RMW",
+        "CMA",
+        "RF"
+      ],
+      "start": "1963-07-01",
+      "end": "2026-10-30",
+      "sha256": "b13bad12bbd06e4ca0a7d28791d7ca4485d1c6ddfa79cf9398441dc2c72409f7"
+    },
+    "french_factors/mom_daily.csv": {
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_daily_CSV.zip",
+      "rows": 26259,
+      "columns": [
+        "Mom"
+      ],
+      "start": "1926-11-03",
+      "end": "2026-10-30",
+      "sha256": "3ccac86daf44579f252335498f221f8f4220e094a0faef15b87fb9089e87b4f9"
+    },
+    "french_factors/ff5_monthly.csv": {
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "rows": 760,
+      "columns": [
+        "Mkt-RF",
+        "SMB",
+        "HML",
+        "RMW",
+        "CMA",
+        "RF"
+      ],
+      "start": "1963-07-31",
+      "end": "2026-10-31",
+      "sha256": "3388d3fdbbb06cf7bc9d77a91e00541af399ad4d4c5db5098cc92e2272da3701"
+    },
+    "etfs/AGG.csv": {
+      "source": "yfinance:AGG",
+      "description": "US Aggregate Bond Index",
+      "rows": 5843,
+      "start": "2003-09-29",
+      "end": "2026-12-17",
+      "sha256": "856b7acb907ebc52798b9968bad0ab7dce99976209ed76b85f51e9ee11b596ef"
+    },
+    "etfs/EWJ.csv": {
+      "source": "yfinance:EWJ",
+      "description": "Japan Equity (MSCI Japan)",
+      "rows": 7285,
+      "start": "1998-01-02",
+      "end": "2026-12-17",
+      "sha256": "07cfc392999b02ec2785048c9a471646fe78fd8950ad977fc917f50d90dd7b60"
+    },
+    "etfs/EWG.csv": {
+      "source": "yfinance:EWG",
+      "description": "Germany Equity (MSCI Germany)",
+      "rows": 7285,
+      "start": "1998-01-02",
+      "end": "2026-12-17",
+      "sha256": "bbce76951be04cfdce4ec946d9f0d6bb37a8212a6e9d94a141eabafff8164c13"
+    },
+    "etfs/EWU.csv": {
+      "source": "yfinance:EWU",
+      "description": "UK Equity (MSCI United Kingdom)",
+      "rows": 7285,
+      "start": "1998-01-02",
+      "end": "2026-12-17",
+      "sha256": "d40505863865a68495318c6ba308b188d4a4d3b06bd98b4b44dbf71940c15233"
+    },
+    "fred/DFF.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF",
+      "description": "Effective Federal Funds Rate (%)",
+      "rows": 26467,
+      "valid_rows": 26467,
+      "start": "1954-07-01",
+      "end": "2026-12-16",
+      "sha256": "5d05a551dc6489c8711c635a41e3359c6f731367be9545e129844fd4876c9c35"
+    },
+    "fred/BAA10Y.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+      "description": "Moody's Seasoned Baa Corporate Bond Minus 10Y Treasury (%)",
+      "rows": 10685,
+      "valid_rows": 10239,
+      "start": "1986-01-02",
+      "end": "2026-12-16",
+      "sha256": "ffa2d7aee9ce16615aa22b803cbe99b1c02f87dbb15a0b8fa588852f51890a2a"
+    },
+    "fred/DBAA.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA",
+      "description": "Moody's Seasoned Baa Corporate Bond Yield (%)",
+      "rows": 10685,
+      "valid_rows": 10275,
+      "start": "1986-01-02",
+      "end": "2026-12-16",
+      "sha256": "1bc3635f87c0f6c611de634bda4f87a7decf575d5f43667b4da465267926d823"
+    },
+    "fred/DAAA.csv": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA",
+      "description": "Moody's Seasoned Aaa Corporate Bond Yield (%)",
+      "rows": 11468,
+      "valid_rows": 11034,
+      "start": "1983-01-03",
+      "end": "2026-12-16",
+      "sha256": "e49dc1663433f92b2c0a52e0fef7c1cbc72d5ed3ad7c5f12d75dd9979db438a7"
+    },
+    "french_factors/mom_monthly.csv": {
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+      "rows": 1198,
+      "columns": [
+        "Mom"
+      ],
+      "start": "1927-01-31",
+      "end": "2026-10-31",
+      "sha256": "11915b32684d5e6702b710ea5818955c89bd3b28be7e642e9653842b76d3f32a"
+    }
+  }
+}

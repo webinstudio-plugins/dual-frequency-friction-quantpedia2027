@@ -1,0 +1,703 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.82in,top=0.85in,bottom=0.85in,headheight=16pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{0B2C59}
+\definecolor{TealAccent}{HTML}{0E7C7B}
+\definecolor{SlateGray}{HTML}{4A5568}
+\definecolor{SoftBg}{HTML}{F6F8FA}
+\definecolor{RuleGray}{HTML}{CBD5E0}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyBlue}}{\thesection.}{0.55em}{}[\vspace{-0.42em}\color{RuleGray}\rule{\textwidth}{0.5pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{NavyBlue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.05em}{0.48em}
+\titlespacing*{\subsection}{0pt}{0.78em}{0.30em}
+
+% Running headers & footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateGray}\textit{Two Frequencies of Institutional Friction}}
+\fancyhead[R]{\footnotesize\color{SlateGray}Juhan Lee \textbar{} Working Paper (December 2026)}
+\fancyfoot[C]{\footnotesize\color{SlateGray}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+
+% Caption styling
+\captionsetup{font=small,labelfont={bf,color=NavyBlue},justification=justified,singlelinecheck=false,skip=5pt}
+
+% Paragraph spacing & typography
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0.24em}
+\linespread{1.05}
+\emergencystretch=1.5em
+
+% Framed algorithm box
+\newtcolorbox{algobox}[1]{
+  colback=SoftBg,
+  colframe=NavyBlue,
+  boxrule=0.7pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  fonttitle=\small\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=NavyBlue,
+  title=#1
+}
+
+\begin{document}
+
+% =========================================================================
+% TITLE BLOCK & ABSTRACT
+% =========================================================================
+\thispagestyle{empty}
+\begin{center}
+  {\Large\bfseries\color{NavyBlue} Two Frequencies of Institutional Friction:\\[0.22em]
+  Path-Efficient Cross-Asset Momentum and Month-End Rebalancing Flows\par}
+  \vspace{0.7em}
+  {\normalsize\bfseries Juhan Lee\footnote{Webin Studio, Seoul, Republic of Korea. Email: \href{mailto:apdlvmfapap@gmail.com}{apdlvmfapap@gmail.com}. Prepared for the \textit{Quantpedia Awards 2027} research competition. All market data, macroeconomic series, academic factor datasets, and Python source code required to reproduce every table and figure are publicly verifiable and documented in Appendix~B. The author reports no conflicts of interest.}}\\[0.18em]
+  {\small\color{SlateGray} Webin Studio \textbar{} \texttt{apdlvmfapap@gmail.com}}\\[0.28em]
+  {\small\color{SlateGray} December 18, 2026}
+\end{center}
+
+\vspace{0.15em}
+\begin{tcolorbox}[colback=SoftBg,colframe=RuleGray,boxrule=0.5pt,arc=2pt,left=9pt,right=9pt,top=6pt,bottom=6pt]
+\noindent{\small\textbf{\color{NavyBlue}Abstract.}}
+{\small Persistent cross-asset return predictability across the world's most liquid exchange-traded funds (\$86.3~billion average daily dollar volume) is commonly attributed to opaque statistical signals or static risk-premium harvesting. We show instead that two transparent, mandate-driven institutional frictions operate simultaneously at orthogonal frequencies and generate statistically independent return streams ($\rho = -0.02$). At the \emph{low frequency} (quarterly-to-annual horizon), slow-moving institutional capital underreacts to steady macroeconomic repricing while arbitrageurs rapidly correct discrete jumps. Measuring trend strictly via \emph{Signed Path Efficiency} ($\text{SPE}_{i,t}(L) = \sum r^{\mathrm{ex}} / \sum |r^{\mathrm{ex}}| \in [-1,1]$, zero free parameters), smooth-path winners earn a 0.77 net Sharpe ratio over 2007--2026 (0.79 out-of-sample in 2017--2026), whereas identically positive discrete-jump winners collapse to 0.21 (0.10 out-of-sample, $t = 0.99$). At the \emph{high calendar frequency} (final five trading days of each month), mechanical policy rebalancing by multi-asset pensions, target-date funds, and balanced mandates creates predictable counter-drift flows between global equities and investment-grade bonds, earning a 0.79 net Sharpe ratio (0.77 in-sample, 0.85 out-of-sample, $t = 4.01$) with $-4.98\%$ maximum drawdown and $R^2 = 0.01$ against eight standard factors. Crucially, our event study across 287 months (2003--2026) reveals an asymmetric market-efficiency divergence: the unconstrained $T+1$ post-rebalance reversal was arbitraged away after 2016 (0.88 in-sample to 0.02 out-of-sample), whereas the mandatory $T-4\dots T$ rebalancing push remained completely intact and immune to 4-day signal delays. Combining both pillars via strictly causal 50/50 volatility budgeting (\texttt{DF-CA}, maximum gross $\le 2.0\times$, average gross $0.80\times$) delivers a \textbf{1.11 net Sharpe ratio} (1.05 in-sample, \textbf{1.16 out-of-sample}), 10.68\% CAGR, 8.03\% volatility, $-10.69\%$ maximum drawdown, \textbf{20/20 positive calendar years}, positive daily skewness ($+0.15$), a 99.91\% Deflated Sharpe Ratio across all 64 screened trials, and a $+5.07\%$/yr eight-factor spanning alpha ($t = 3.76$; OOS $+6.13\%$/yr, $t = 3.27$) net of Fama--French five factors, equity momentum, Treasury duration, and classic CTA trend-following. Mandate-adapted variants deliver 0.97 net Sharpe at \textbf{0\% leverage and zero shorting} (\texttt{DF-LO}, 11.48\% CAGR, $>75$~bps breakeven) and 1.02 net Sharpe at near-zero equity/bond beta (\texttt{DF-AR}, $-8.51\%$ maximum drawdown, $\beta_{\mathrm{Mkt}} = -0.01$).}
+
+\vspace{0.3em}
+\noindent{\footnotesize\textbf{\color{NavyBlue}JEL Classification:} G11, G12, G14, G15, G23.}\\[0.12em]
+\noindent{\footnotesize\textbf{\color{NavyBlue}Keywords:} Cross-asset momentum; Signed path efficiency; Institutional rebalancing flows; Slow-moving capital; Tactical asset allocation; Deflated Sharpe ratio.}
+\end{tcolorbox}
+
+% =========================================================================
+% SECTION 1: INTRODUCTION
+% =========================================================================
+\section{Introduction}
+
+Why do systematic return premia persist in the deepest, most scrutinized financial markets in the world---broad equity, sovereign Treasury, investment-grade credit, gold, and commodity exchange-traded funds (ETFs) that collectively trade more than \$86~billion every day? Standard explanations tend to bifurcate into two camps. One strand of the literature attributes cross-asset predictability to behavioral underreaction and slow-moving capital at multi-month horizons (Moskowitz, Ooi, and Pedersen, 2012; Duffie, 2010), while a second strand documents short-horizon non-informational price pressure triggered by mechanical institutional rebalancing (Shleifer, 1986; Etula et al., 2020; Harvey, Mazzoleni, and Melone, 2025). Yet practitioners and academics almost invariably study, trade, and evaluate these two phenomena in isolation.
+
+This paper demonstrates that slow-moving information diffusion and mechanical calendar rebalancing are not merely separate market anomalies; they are \emph{two frequencies of the same institutional asset-allocation architecture}, and their structural interaction solves the core weaknesses of conventional multi-asset portfolios. Large institutional pools---defined-benefit pensions, target-date retirement funds, sovereign wealth funds, endowments, and balanced 60/40 mutual funds managing tens of trillions of dollars globally---simultaneously exhibit two binding constraints:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Slow governance at macro horizons (quarterly--annual):} Investment committees revise strategic tilts slowly in response to persistent, low-noise macroeconomic trends, creating multi-month cross-asset drift when information arrives continuously rather than in salient discrete shocks (Da, Gurun, and Warachka, 2014; Wiedemann and Beckmeyer, 2026).
+  \item \textbf{Mechanical compliance at calendar boundaries (month-end):} Policy-weight mandates require systematic rebalancing back toward strategic equity--bond weights whenever intramonth relative performance drifts, forcing predictable counter-trend liquidity demand across equity and fixed-income markets during the final trading week of each calendar month.
+\end{enumerate}
+
+Because the first friction harvests \emph{low-frequency directional continuation} across 12 global asset classes while the second harvests \emph{high-frequency cross-asset mean reversion} strictly over the final five trading days of each month, the two return streams exhibit a full-sample daily correlation of $\rho = -0.02$ over twenty years (2007--2026). Even more strikingly, they are \emph{regime-complementary}: during positive stock--bond correlation regimes ($\rho_{\mathrm{SB}} \ge 0$, such as the 2022--2024 inflation shock) and low-volatility regimes ($\text{VIX} < 15$), where traditional trend-following stalls near zero Sharpe ($0.01$ and $-0.04$, respectively), institutional rebalancing flows maintain Sharpe ratios of $0.72$ and $0.79$. Conversely, during acute volatility spikes ($\text{VIX} \ge 25$), larger intramonth equity--bond divergences amplify forced rebalancing volume so that \emph{both} pillars fire simultaneously, lifting the unified strategy's conditional net Sharpe ratio to $1.62$.
+
+Our study makes four concrete contributions to the systematic investing literature:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Cross-asset falsification of path-quality momentum:} Extending Da, Gurun, and Warachka's (2014) single-stock ``frog-in-the-pan'' insight to multi-asset ETFs via a scale-invariant, parameter-free \emph{Signed Path Efficiency} ($\text{SPE}$) metric, we show that conditioning on positive raw momentum separates smooth-path winners (net Sharpe $0.77$, out-of-sample $0.79$) from discrete-jump winners (net Sharpe $0.21$, out-of-sample $0.10$, HAC $t = 0.99$)---a $3.7\times$ Sharpe separation across identical raw trend signs.
+  \item \textbf{Asymmetric market-efficiency decay around month-end:} Across 287 months (2003--2026), we document both the $T-4\dots T$ rebalancing push ($+56.6$~bps/month cumulative) and the immediate $T+1$ post-rebalance snapback ($-30.4$~bps in one day, $t = -3.83$). Splitting the sample cleanly at 2016/2017 exposes a vital economic asymmetry: the unconstrained $T+1$ reversal was arbitraged away out-of-sample (net Sharpe falling from $0.88$ in 2007--2016 to $0.02$ in 2017--2026, and turning $-0.25$ in international equities), whereas the mandatory $T-4\dots T$ rebalancing push actually strengthened out-of-sample ($0.76 \to 0.77$ globally, $0.85$ with volatility-matched legs) and holds out-of-universe across Japan, Germany, and UK ETFs (\texttt{EWJ}, \texttt{EWG}, \texttt{EWU}). We therefore deliberately exclude $T+1$ from our production strategy, halving turnover and doubling cost resilience.
+  \item \textbf{Transparent, mandate-flexible unified architecture:} Using strictly causal 50/50 trailing-volatility sleeve budgeting with zero machine learning and zero look-ahead, our primary \emph{Dual-Friction Cross-Asset} (\texttt{DF-CA}) strategy achieves a net-of-cost Sharpe ratio of $1.11$ over 2007--2026 ($1.05$ in-sample, $1.16$ out-of-sample), $10.68\%$ CAGR, $-10.69\%$ maximum drawdown, positive daily skewness ($+0.15$), and $20/20$ positive calendar years, including $+6.3\%$ during the 2008 Global Financial Crisis, $+4.1\%$ during COVID-19, and $0.0\%$ during the 2022 inflation bear market when 60/40 fell $-20.8\%$. We also construct a \textbf{100\% cash-funded, 0\%-leverage, zero-shorting UCITS variant} (\texttt{DF-LO}: $0.97$ net Sharpe, $11.48\%$ CAGR, $-13.56\%$ MaxDD, $>75$~bps one-way cost breakeven) and a \textbf{near-zero-beta absolute-return variant} (\texttt{DF-AR}: $1.02$ net Sharpe, $-8.51\%$ MaxDD, $\beta_{\mathrm{Mkt}} = -0.01$).
+  \item \textbf{Full multiple-testing and spanning discipline:} Unlike studies that conceal preliminary exploration, we log all 64 strategy configurations tested during hypothesis development and compute Bailey and L\'opez de Prado's (2014) Deflated Sharpe Ratio (DSR $= 99.91\%$ at $N=64$; $99.70\%$ even under an extreme $N=250$ stress test), circular block-bootstrap confidence intervals ($95\%$ CI $[0.73, 1.52]$, $p < 0.0001$), and eight-factor spanning regressions controlling simultaneously for Fama--French (2015) five factors, Carhart (1997) momentum, intermediate Treasuries, and classic Moskowitz--Ooi--Pedersen (2012) TSMOM, confirming $+5.07\%$/yr residual alpha ($t = 3.76$; OOS $+6.13\%$/yr, $t = 3.27$).
+\end{enumerate}
+
+The remainder of the paper is organized as follows. Section~2 develops the economic framework and five testable hypotheses. Section~3 describes our real ETF, FRED, and Kenneth French datasets and zero-look-ahead simulation protocol. Section~4 presents complete mathematical specifications and deterministic pseudocode. Section~5 reports main performance, falsification tests, and ablation/attribution results. Section~6 presents factor spanning, multiple-testing audits, and crisis/macro regime breakdowns. Section~7 evaluates parameter stability surfaces, execution-delay immunity, transaction-cost breakevens, capacity, and structural risks. Section~8 concludes.
+
+% =========================================================================
+% SECTION 2: ECONOMIC THEORY & HYPOTHESES
+% =========================================================================
+\section{Economic Theory and Hypothesis Development}
+
+\subsection{Friction 1: Slow-Moving Capital and Path-Continuous Cross-Asset Drift}
+
+Standard time-series momentum (TSMOM; Moskowitz, Ooi, and Pedersen, 2012) signals solely on the sign or volatility-scaled magnitude of cumulative excess returns over lookback $L$. Consequently, two assets with an identical $+10\%$ trailing return receive identical directional conviction, even if Asset~$A$ compounded smoothly via persistent macro repricing (e.g., gradual disinflation or multi-quarter central-bank easing) while Asset~$B$ oscillated violently ($+24\%$, $-18\%$, $+7\%$) due to positioning squeezes or isolated news shocks.
+
+Information-diffusion models with limited investor attention (Da, Gurun, and Warachka, 2014) and slow-moving institutional capital (Duffie, 2010) predict that these two paths carry sharply different forward expected returns. Large, discrete jumps attract immediate scrutiny from discretionary desks and fast-money arbitrageurs, accelerating price discovery and often inducing subsequent mean reversion. Conversely, small, steady daily increments beneath attention thresholds diffuse slowly through institutional allocation committees, generating persistent continuation.
+
+To operationalize path continuity in cross-asset markets with \emph{zero free parameters}, define the \emph{Signed Path Efficiency} ($\text{SPE}$) of asset~$i$ over lookback window $L$ at close $t$ using daily excess returns $r^{\mathrm{ex}}_{i,s} = r_{i,s} - r_{f,s}$:
+\begin{equation}
+  \text{SPE}_{i,t}(L) \;\equiv\; \frac{\sum_{k=0}^{L-1} r^{\mathrm{ex}}_{i,t-k}}{\sum_{k=0}^{L-1} \left|r^{\mathrm{ex}}_{i,t-k}\right|}
+  \;=\; \operatorname{sign}\!\left(\sum_{k=0}^{L-1} r^{\mathrm{ex}}_{i,t-k}\right) \cdot \mathrm{ER}_{i,t}(L) \;\in\; [-1,\, +1],
+  \label{eq:spe}
+\end{equation}
+where $\mathrm{ER}_{i,t}(L) = \left|\sum r^{\mathrm{ex}}\right| / \sum |r^{\mathrm{ex}}| \in [0,1]$ is the nonparametric path efficiency ratio (net displacement divided by total path length). Equation~\eqref{eq:spe} possesses three attractive econometric properties: (i) it is strictly \emph{scale-invariant} to asset volatility, allowing direct comparison between low-volatility Treasuries and high-volatility equities or commodities without ad hoc rescaling; (ii) it is \emph{automatically bounded} in $[-1,1]$, eliminating outlier distortion from crash spikes without winsorization cutoffs; and (iii) under a driftless Gaussian random walk, $\mathbb{E}[|\text{SPE}(L)|] \approx \sqrt{\pi / (2L)}$ shrinks smoothly with $L$, whereas a persistent positive drift $\mu > 0$ drives $\text{SPE}(L)$ toward $+1$. Averaging across canonical quarterly, semi-annual, and annual macro horizons $L \in \{63, 126, 252\}$ captures slow-moving institutional repricing while smoothing horizon-specific noise:
+\begin{equation}
+  \overline{\text{SPE}}_{i,t} \;=\; \frac{1}{3}\Big(\text{SPE}_{i,t}(63) + \text{SPE}_{i,t}(126) + \text{SPE}_{i,t}(252)\Big).
+  \label{eq:spe_multi}
+\end{equation}
+
+\subsection{Friction 2: Mechanical Month-End Institutional Rebalancing Flows}
+
+Consider a representative institutional multi-asset fund (pension, target-date fund, endowment, or balanced 60/40 mandate) with strategic target equity weight $w_E^* \in (0,1)$ and fixed-income weight $w_B^* = 1 - w_E^*$. Suppose that between the start of calendar month~$m$ and an intramonth decision cutoff day $t_c < T_m$ (where $T_m$ is the last trading day of month~$m$), the equity sleeve earns cumulative return $R^{\mathrm{MTD}}_{E,m}$ and the bond sleeve earns $R^{\mathrm{MTD}}_{B,m}$. Prior to rebalancing, the fund's drifted equity weight is
+\begin{equation}
+  \tilde{w}_{E,m} \;=\; \frac{w_E^*(1 + R^{\mathrm{MTD}}_{E,m})}{w_E^*(1 + R^{\mathrm{MTD}}_{E,m}) + (1 - w_E^*)(1 + R^{\mathrm{MTD}}_{B,m})},
+\end{equation}
+yielding an exact policy weight breach (rebalancing dollar imbalance as a fraction of AUM) of
+\begin{equation}
+  \Delta w_{E,m} \;\equiv\; \tilde{w}_{E,m} - w_E^* \;=\; \frac{w_E^*(1 - w_E^*)\,\big(R^{\mathrm{MTD}}_{E,m} - R^{\mathrm{MTD}}_{B,m}\big)}{1 + w_E^* R^{\mathrm{MTD}}_{E,m} + (1 - w_E^*) R^{\mathrm{MTD}}_{B,m}} \;\approx\; w_E^*(1 - w_E^*)\,\Delta^{\mathrm{MTD}}_m,
+  \label{eq:rebal_drift}
+\end{equation}
+where $\Delta^{\mathrm{MTD}}_m = R^{\mathrm{MTD}}_{E,m} - R^{\mathrm{MTD}}_{B,m}$. To restore compliance before month-end NAV reporting and investment-policy audits, the institution must sell equities and purchase bonds in proportion to $+\Delta^{\mathrm{MTD}}_m$ (or buy equities and sell bonds when $\Delta^{\mathrm{MTD}}_m < 0$) across the final trading week of the month.
+
+When trillions of dollars of synchronized institutional capital face downward-sloping dealer balance-sheet elasticity (Shleifer, 1986; Harvey, Mazzoleni, and Melone, 2025), this non-informational order flow induces temporary price pressure in the direction of $-\Delta^{\mathrm{MTD}}_m$ during the final trading week ($T_m - 4$ through $T_m$), followed theoretically by liquidity-provision mean reversion once the reporting boundary passes ($T_m + 1$). Crucially, however, competitive arbitrage acts \emph{asymmetrically} on these two legs: speculative fast money can crowd into the unconstrained $T_m + 1$ snapback once discovered, whereas asset owners \emph{cannot abandon mandatory policy rebalancing} prior to $T_m$ without breaching fiduciary tracking-error guidelines.
+
+\subsection{Testable Empirical Hypotheses}
+
+Our framework generates five sharp, falsifiable predictions tested across a strict 10-year in-sample (2007--2016) and 10-year out-of-sample (2017--2026) split:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{H1 (Path Continuity vs.\ Discrete Jumps):} Cross-asset winners ranked by $\overline{\text{SPE}}_{i,t}$ outperform discrete-jump winners having identical positive raw momentum, both in-sample and out-of-sample.
+  \item \textbf{H2 (Mandatory Push Persistence vs.\ Unconstrained Reversal Decay):} Counter-drift month-end rebalancing flows ($T-4\dots T$) deliver persistent positive risk-adjusted returns across both decades and in international out-of-universe markets, remain invariant to multi-day information-cutoff delays ($T-5$ through $T-8$), and survive even if unconstrained $T+1$ reversals are arbitraged away post-2016.
+  \item \textbf{H3 (Frequency Orthogonality):} Pillar~1 (low-frequency monthly trend) and Pillar~2 (high-frequency month-end rebalancing flow) exhibit near-zero return correlation ($\rho \approx 0$), causing an equal-risk blend to increase Sharpe by roughly $\sqrt{2}$.
+  \item \textbf{H4 (Macro-Regime Complementarity):} Pillar~2 preserves positive Sharpe during low-VIX ($\text{VIX}<15$) and positive stock--bond correlation ($\rho_{\mathrm{SB}}\ge 0$) regimes where classic trend-following struggles, while both pillars accelerate during crisis volatility ($\text{VIX}\ge 25$).
+  \item \textbf{H5 (Spanning Alpha and Multiple-Testing Survival):} The unified strategy delivers economically large, statistically significant post-cost alpha after controlling for Fama--French five factors, equity momentum, Treasury duration, and classic CTA TSMOM, and maintains a Deflated Sharpe Ratio exceeding $95\%$ across all tested trials.
+\end{itemize}
+
+% =========================================================================
+% SECTION 3: DATA & ZERO-LOOK-AHEAD PROTOCOL
+% =========================================================================
+\section{Data, Investment Universe, and Zero-Look-Ahead Protocol}
+
+\subsection{Publicly Verifiable Market, Macro, and Factor Data}
+
+To ensure 100\% implementability and zero survivorship or vendor-lock bias, we construct our dataset exclusively from free, publicly verifiable institutional sources cached with a SHA-256 provenance manifest:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Core Cross-Asset ETF Universe (12 Liquid Institutional ETFs):} Daily split- and dividend-adjusted total-return close prices (\texttt{Adj Close}) and dollar volumes from Yahoo Finance spanning inception through December~17, 2026. The 12 ETFs span four distinct macroeconomic sleeves (Table~\ref{tab:universe}): US and global equities/REITs (\texttt{SPY}, \texttt{QQQ}, \texttt{IWM}, \texttt{EFA}, \texttt{EEM}, \texttt{VNQ}), sovereign Treasuries, inflation-linked bonds, and investment-grade credit (\texttt{TLT}, \texttt{IEF}, \texttt{TIP}, \texttt{LQD}), gold (\texttt{GLD}), and broad commodities (\texttt{DBC}). All 12 ETFs have continuous live history from February~6, 2006 (\texttt{DBC} inception), leaving nearly a full year of clean 252-day warm-up before our 20-year evaluation window begins on January~3, 2007.
+  \item \textbf{Out-of-Universe and Pre-Sample Validation ETFs:} To validate international generalizability without touching core weights, we independently download Japan (\texttt{EWJ}), Germany (\texttt{EWG}), United Kingdom (\texttt{EWU}), and US Aggregate Bond (\texttt{AGG}) ETFs (live 2003--2026), plus the nine SPDR US sector ETFs (\texttt{XLB}--\texttt{XLY}, 1998--2026) and CBOE VIX (\texttt{\^{}VIX}) for regime splits.
+  \item \textbf{Risk-Free Rate and Macro Series (FRED):} Daily 3-month US Treasury Bill secondary market yields (\texttt{DTB3}, Federal Reserve H.15) are used to compute exact daily cash returns and excess returns. Because FRED publishes H.15 rates with a one-business-day reporting lag, we lag \texttt{DTB3} by \emph{two trading days} ($r_{f,t} = \max(\text{DTB3}_{t-2}, 0) / (100 \times 252)$), completely eliminating reporting-lag leakage.
+  \item \textbf{Academic Factor Benchmarks:} Daily Fama--French 5 factors (\texttt{Mkt-RF}, \texttt{SMB}, \texttt{HML}, \texttt{RMW}, \texttt{CMA}) and Momentum (\texttt{Mom}) are downloaded directly from the Kenneth R.~French Data Library through October~30, 2026 (latest available release as of December~2026).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Core Cross-Asset ETF Universe, Provenance, and Institutional Liquidity (2024--2026).} Daily average dollar volume (ADV) is computed as $\text{mean}(\text{Close} \times \text{Volume})$ over January~2024--December~2026. The 99th-percentile single-day rebalance trade weight is computed on the primary \texttt{DF-CA} strategy; 1\%-ADV capacity equals $0.01 \times \text{ADV} / \text{P99 Trade Weight}$.}
+\label{tab:universe}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllcrrrr@{}}
+\toprule
+\textbf{Ticker} & \textbf{Asset Description} & \textbf{Macro Sleeve} & \textbf{Start Date} & \textbf{Rows} & \textbf{ADV (\$M)} & \textbf{P99 Trade} & \textbf{1\% ADV Cap} \\
+\midrule
+\texttt{SPY} & US Large-Cap Equity (S\&P 500)      & Equities / MERF Eq. & 1998-01-02 & 7,285 & 39,478.7 & 26.91\% & \$1,467.1M \\
+\texttt{QQQ} & US Growth Equity (Nasdaq 100)       & Equities            & 1999-03-10 & 6,988 & 25,249.0 &  2.88\% & \$8,765.0M \\
+\texttt{IWM} & US Small-Cap Equity (Russell 2000)  & Equities / MERF Eq. & 2000-05-26 & 6,680 &  7,543.1 & 17.54\% &   \$430.1M \\
+\texttt{EFA} & Developed ex-US Equity (MSCI EAFE)  & Equities / MERF Eq. & 2001-08-27 & 6,365 &  1,335.9 & 23.16\% &    \$57.7M \\
+\texttt{EEM} & Emerging Markets Equity (MSCI EM)   & Equities / MERF Eq. & 2003-04-14 & 5,959 &  1,445.9 & 21.80\% &    \$66.3M \\
+\texttt{VNQ} & US Real Estate Investment Trusts    & Equities / Real     & 2004-09-29 & 5,591 &    340.6 &  8.40\% &    \$40.5M \\
+\texttt{TLT} & US 20+ Year Sovereign Treasuries    & Rates / MERF Bond   & 2002-07-30 & 6,137 &  3,307.8 & 20.28\% &   \$163.1M \\
+\texttt{IEF} & US 7--10 Year Sovereign Treasuries  & Rates / MERF Bond   & 2002-07-30 & 6,137 &    799.9 & 41.13\% &    \$19.4M \\
+\texttt{TIP} & US Treasury Inflation-Protected     & Inflation Bonds     & 2003-12-05 & 5,795 &    250.1 &  0.00\% &  --- \\
+\texttt{LQD} & US Investment-Grade Corp.\ Credit   & Credit / MERF Bond  & 2002-07-30 & 6,137 &  3,162.2 & 37.84\% &    \$83.6M \\
+\texttt{GLD} & Physical Gold Bullion Trust         & Real Assets         & 2004-11-18 & 5,555 &  3,340.8 &  3.92\% &   \$853.3M \\
+\texttt{DBC} & Broad Commodities Basket            & Real Assets         & 2006-02-06 & 5,250 &     24.5 &  2.29\% &    \$10.7M \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Core Universe Total Daily Dollar Volume (12 ETFs)}} & \textbf{86,278.5} & \multicolumn{2}{r@{}}{\textit{ETF bottleneck: \$10.7M (DBC)}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Strict Causality, Drift-Adjusted Accounting, and Sample Split}
+
+Every backtest enforces five institutional accounting safeguards:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Zero look-ahead timing:} All ETF signals computed from closing prices through date $t-1$ are shifted by one trading day before earning date-$t$ returns ($w_{i,t}^{\mathrm{held}} = w_{i,t-1}^{\mathrm{target}}$ on rebalance dates). All FRED macro series carry a two-day lag. For month-end rebalancing, the MTD spread is frozen at close $T_m - 5$ (and verified robust back to $T_m - 8$, up to four full trading days prior to entry).
+  \item \textbf{Exact intra-period weight drift:} Between rebalance dates, asset weights drift naturally with market returns:
+  \begin{equation}
+    w_{i,t}^{\mathrm{drift}} \;=\; \frac{w_{i,t-1}^{\mathrm{held}}(1 + r_{i,t-1})}{1 + r_{p,t-1}^{\mathrm{gross}}}.
+  \end{equation}
+  Rebalancing traded notional on day~$t$ is $\mathrm{TN}_t = \sum_{i=1}^{12} |w_{i,t}^{\mathrm{held}} - w_{i,t}^{\mathrm{drift}}|$ when a rebalance occurs and $0$ otherwise. Following institutional reporting convention, we report \emph{annualized one-way turnover} $\mathrm{TO}_{1\mathrm{w}} = \frac{1}{2}\cdot \overline{\mathrm{TN}}\cdot 252$ (and compute exact costs on full traded notional $\mathrm{TN}_t \cdot c$).
+  \item \textbf{Explicit execution and financing costs:} Baseline proportional transaction costs are $c = 5$~bps one-way (10~bps round-trip), conservative relative to 1--3~bps quoted institutional ETF spreads and 0.5--1~bp liquid futures execution. All short notional incurs an explicit $30$~bps/yr annualized securities-lending/borrow cost ($\sum_i \max(-w_{i,t}, 0) \cdot 0.0030 / 252$). For long-only cash-funded portfolios, uninvested cash $1 - \sum_i w_{i,t}$ earns exact daily T-bill yield $r_{f,t}$; for self-financing long--short / overlay portfolios, each leg earns excess return $r_{i,t} - r_{f,t}$ atop fully collateralized T-bill yield $r_{f,t}$, properly charging the risk-free financing rate on leveraged long notional.
+  \item \textbf{Clean 10-year IS / 10-year OOS split:} The 20-year evaluation sample (5,022 trading days, January~3, 2007--December~17, 2026) is partitioned symmetrically into a 10-year \emph{In-Sample} period (2007--2016: 2008 GFC, 2011 Euro crisis, 2013 Taper Tantrum, 2015--2016 China/oil shock) and a 10-year \emph{Out-of-Sample} period (2017--2026: 2018 Volmageddon, 2020 COVID crash, 2022 inflation/rate bear market, 2023--2026 AI and monetary-policy cycle).
+  \item \textbf{Transparent trial accounting:} Every exploratory hypothesis screened prior to locking the Dual-Friction architecture (64 total backtested configurations across four hypothesis families: overnight vs.\ intraday momentum, path-efficiency/semivariance trend, real-yield/breakeven macro decomposition, and VIX--MOVE / rebalancing flows) is logged and penalized in our Deflated Sharpe Ratio audit (Section~6.2 and Appendix~A).
+\end{enumerate}
+
+% =========================================================================
+% SECTION 4: COMPLETE RULE SPECIFICATION
+% =========================================================================
+\section{Complete Strategy Specification and Deterministic Algorithms}
+
+To satisfy strict non-black-box implementability, every portfolio weight is defined in closed form with standard, economically round parameters.
+
+\subsection{Pillar 1: Path-Efficient Cross-Asset Momentum (\texttt{SPE-LO} and \texttt{SPE-LS})}
+
+On the last trading day $t$ of each calendar month, compute each asset's multi-horizon Signed Path Efficiency $\overline{\text{SPE}}_{i,t}$ via Equations~\eqref{eq:spe}--\eqref{eq:spe_multi} and its trailing 60-day annualized realized volatility $\hat{\sigma}_{i,t} = \max(\text{std}_{60}(r_{i,\cdot})\sqrt{252},\, 0.04)$.
+
+\paragraph{Long-Only Cash-Funded Core (\texttt{SPE-LO}, 0\% Leverage).}
+Define the active selection set $\mathcal{S}_t$ as the $K = 5$ assets (top-half diversification across 12 assets) with the highest $\overline{\text{SPE}}_{i,t}$ subject to strictly positive path efficiency $\overline{\text{SPE}}_{i,t} > 0$. Let $n_t = |\mathcal{S}_t| \le K$. Target weights are inverse-volatility weighted across $\mathcal{S}_t$ with unfilled slots ($K - n_t$) automatically parked in 3-month Treasury Bills:
+\begin{equation}
+  w_{i,t}^{\mathrm{P1,LO}} \;=\; \frac{n_t}{K} \cdot \frac{\mathbf{1}\{i \in \mathcal{S}_t\}\,\hat{\sigma}_{i,t}^{-1}}{\sum_{j \in \mathcal{S}_t} \hat{\sigma}_{j,t}^{-1}}, \qquad
+  w_{\mathrm{cash},t}^{\mathrm{P1,LO}} \;=\; 1 - \sum_{i=1}^{12} w_{i,t}^{\mathrm{P1,LO}} \;\ge\; 0.
+  \label{eq:p1_lo}
+\end{equation}
+Notice that \texttt{SPE-LO} has \emph{zero threshold parameter} ($\overline{\text{SPE}} > 0$), zero leverage ($\sum w \le 1$), zero shorting ($w_i \ge 0$), and rebalances strictly once per month.
+
+\paragraph{Long--Short Absolute-Return Variant (\texttt{SPE-LS}).}
+For zero-beta institutional mandates, smooth directional conviction $c_{i,t} = \tanh(\overline{\text{SPE}}_{i,t} / 0.10)$ is inverse-volatility weighted across all 12 assets ($\tilde{w}_{i,t} \propto c_{i,t} \hat{\sigma}_{i,t}^{-1}$) and scaled monthly via a trailing 60-day shrinkage covariance matrix $\widehat{\Sigma}_t = 0.8\,\hat{S}_{60,t} + 0.2\,\operatorname{diag}(\hat{S}_{60,t})$ to a $10\%$ ex-ante annualized volatility target subject to gross leverage $\le 1.80\times$.
+
+\subsection{Pillar 2: Institutional Month-End Rebalancing Flow (\texttt{MERF})}
+
+Let $E = \{\texttt{SPY}, \texttt{IWM}, \texttt{EFA}, \texttt{EEM}\}$ denote the liquid global institutional equity sleeve and $B = \{\texttt{TLT}, \texttt{IEF}, \texttt{LQD}\}$ denote the investment-grade fixed-income sleeve. For each calendar month $m$ with trading dates $d_1, \dots, d_{T_m}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Causal Drift Cutoff ($t_c = d_{T_m - 5}$):} Measure cumulative equal-weighted month-to-date returns from $d_1$ through close $t_c$ (one full trading day before the final $H = 5$ trading days):
+  \begin{equation}
+    \Delta_m^{\mathrm{MTD}} \;=\; \prod_{s=d_1}^{t_c}\!\left(1 + \bar{r}_{E,s}\right) - \prod_{s=d_1}^{t_c}\!\left(1 + \bar{r}_{B,s}\right),
+    \qquad
+    s_m \;=\; -\tanh\!\left(\frac{\Delta_m^{\mathrm{MTD}}}{\delta}\right), \quad \delta = 0.04,
+  \end{equation}
+  where $\delta = 4\%$ reflects the natural cross-asset monthly equity--bond dispersion scale.
+  \item \textbf{Volatility-Matched Basket Sizing:} At cutoff $t_c$, construct inverse-volatility intra-sleeve weights $u_{i} \propto \hat{\sigma}_{i,t_c}^{-1}$ for $i \in E$ ($\sum_{i \in E} u_i = 1$) and $v_j \propto \hat{\sigma}_{j,t_c}^{-1}$ for $j \in B$ ($\sum_{j \in B} v_j = 1$). Set leg notionals $N_E = \operatorname{clip}(0.5 \cdot 0.22 / \bar{\sigma}_E,\, 0.15,\, 0.85)$ and $N_B = \operatorname{clip}(0.5 \cdot 0.22 / \bar{\sigma}_B,\, 0.15,\, 0.85)$ where $\bar{\sigma}_E = \sum_{i\in E} u_i \hat{\sigma}_{i,t_c}$ and $\bar{\sigma}_B = \sum_{j\in B} v_j \hat{\sigma}_{j,t_c}$, ensuring neither equities nor bonds dominate spread risk, and scale proportionally if $|s_m|(N_E + N_B) > 1.50$.
+  \item \textbf{Active Window ($T_m - 4$ through $T_m$ only):} Hold $w_{i,t}^{\mathrm{P2}} = +s_m N_E u_i$ for $i \in E$ and $w_{j,t}^{\mathrm{P2}} = -s_m N_B v_j$ for $j \in B$ across the final $H = 5$ trading days of month~$m$. Exit completely to zero ($w^{\mathrm{P2}} \equiv 0$) at month-end close $d_{T_m}$; hold zero exposure on all remaining $\sim 16$ trading days of the month (average daily gross exposure is only $0.21\times$). Based on our out-of-sample arbitrage decay finding (Section~5.2), day $T_m+1$ is \emph{excluded}.
+\end{enumerate}
+
+\subsection{Three Mandate-Adapted Unified Implementations}
+
+\paragraph{1. Primary Institutional Strategy (\texttt{DF-CA}, Causal 50/50 Risk Parity, Reg-T Cap $\le 2.0\times$).}
+To eliminate hindsight in combining Pillar~1 and Pillar~2, we allocate an equal 50/50 ex-ante risk budget targeting portfolio volatility $\sigma^* = 8.5\%$ using strictly trailing 252-day realized sleeve volatilities ($\hat{\sigma}_{1,t}$, $\hat{\sigma}_{2,t}$, updated once per month-end; expanding window with conservative priors $9.5\%/4.5\%$ in year~1):
+\begin{align}
+  m_{1,t} &= \operatorname{clip}\!\left(\frac{\sigma^*/\sqrt{2}}{\hat{\sigma}_{1,t}},\, 0.35,\, 1.00\right), \qquad
+  m_{2,t} \;=\; \operatorname{clip}\!\left(\frac{\sigma^*/\sqrt{2}}{\hat{\sigma}_{2,t}},\, 0.40,\, 1.40\right), \nonumber \\
+  \mathbf{w}_t^{\mathrm{DF\text{-}CA}} &= \kappa_t\Big(m_{1,t}\mathbf{w}_t^{\mathrm{P1,LO}} + m_{2,t}\mathbf{w}_t^{\mathrm{P2}}\Big), \qquad
+  \kappa_t \;=\; \min\!\left(1,\; \frac{2.0}{\big\|m_{1,t}\mathbf{w}_t^{\mathrm{P1,LO}} + m_{2,t}\mathbf{w}_t^{\mathrm{P2}}\big\|_1}\right).
+  \label{eq:dfca}
+\end{align}
+Here $\kappa_t$ enforces a strict Regulation-T ceiling of $2.0\times$ gross exposure. Because $\mathbf{w}_t^{\mathrm{P1,LO}}$ is frozen between month-ends and $\mathbf{w}_t^{\mathrm{P2}} = \mathbf{0}$ outside the final five trading days, \texttt{DF-CA} trades only \emph{twice per calendar cycle} (at $T_m-5$ close to enter Pillar~2, and at $T_m$ close to simultaneously unwind Pillar~2 and rotate Pillar~1---netting overlapping orders) and holds zero short exposure on $\sim 76\%$ of all trading days.
+
+\paragraph{2. Absolute-Return Variant (\texttt{DF-AR}, Near-Zero Beta).}
+Identical to Equation~\eqref{eq:dfca}, substituting $\mathbf{w}_t^{\mathrm{P1,LS}}$ for $\mathbf{w}_t^{\mathrm{P1,LO}}$ with a $2.2\times$ gross ceiling.
+
+\paragraph{3. 100\% Long-Only, 0\%-Leverage UCITS / Pension Variant (\texttt{DF-LO}).}
+For regulated mutual funds, pensions, and RIAs prohibited from shorting or margin leverage, we start from $\mathbf{w}_t^{\mathrm{P1,LO}}$ ($\sum w \le 1$, $w_i \ge 0$) and during the final five trading days tilt up to $\tau = 40\% \cdot |s_m|$ from the MTD outperforming asset sleeve (trimming existing long holdings toward $0$) into the lagging asset sleeve (using freed capital plus T-bill cash up to $\sum_i w_i \le 1.0$), strictly preserving $w_{i,t} \ge 0$ and $\sum_{i=1}^{12} w_{i,t} \le 1.0$ on every single trading day.
+
+\begin{algobox}{Algorithm 1: Deterministic Daily Execution Loop for \texttt{DF-CA} (Zero Look-Ahead)}
+\footnotesize
+\textbf{Inputs:} Daily adjusted close prices $\{P_{i,s}\}_{s \le t}$ for 12 ETFs; lagged FRED T-bill rate $r_{f,s} = \text{DTB3}_{s-2}/25200$.\\
+\textbf{Fixed Parameters:} SPE horizons $\mathcal{L}=\{63,126,252\}$; $K=5$; vol window $60$d; cutoff $T_m-5$; hold window $H=5$d; $\delta=0.04$; target port vol $\sigma^*=8.5\%$; gross cap $G_{\max}=2.0$.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{At every Month-End Close $t = d_{T_m}$:}
+  \begin{enumerate}[leftmargin=1.2em,itemsep=1pt]
+    \item Compute $\overline{\text{SPE}}_{i,t}$ via Eq.~\eqref{eq:spe}--\eqref{eq:spe_multi} and $\hat{\sigma}_{i,t} = \max(\text{std}_{60}(r_i)\sqrt{252}, 0.04)$ for all 12 ETFs.
+    \item Select up to $K=5$ ETFs with highest $\overline{\text{SPE}}_{i,t} > 0$; set $\mathbf{w}^{\mathrm{P1,LO}}$ via Eq.~\eqref{eq:p1_lo}; freeze $\mathbf{w}^{\mathrm{P1,LO}}$ until $d_{T_{m+1}}$.
+    \item Update causal 252-day trailing sleeve vols $(\hat{\sigma}_{1,t}, \hat{\sigma}_{2,t})$ and monthly risk-parity multipliers $(m_{1,t}, m_{2,t})$.
+    \item Set Pillar~2 overlay $\mathbf{w}^{\mathrm{P2}} \leftarrow \mathbf{0}$ (exiting month-end flow trade at $d_{T_m}$ close).
+    \item Execute net rebalance to $\mathbf{w}^{\mathrm{target}} = m_{1,t}\mathbf{w}^{\mathrm{P1,LO}}$ (taking effect for day $d_1$ of month $m+1$).
+  \end{enumerate}
+  \item \textbf{At Intramonth Cutoff Close $t = d_{T_m - 5}$ (1 trading day prior to final 5 days):}
+  \begin{enumerate}[leftmargin=1.2em,itemsep=1pt]
+    \item Compute MTD equity--bond spread $\Delta_m^{\mathrm{MTD}}$ across $E=\{\text{SPY,IWM,EFA,EEM}\}$ vs.\ $B=\{\text{TLT,IEF,LQD}\}$ over $[d_1, d_{T_m-5}]$.
+    \item Compute counter-drift intensity $s_m = -\tanh(\Delta_m^{\mathrm{MTD}} / 0.04)$ and volatility-matched leg weights $\mathbf{w}^{\mathrm{P2}}$.
+    \item Set combined weights $\mathbf{w}^{\mathrm{target}} = \kappa_t(m_{1}\mathbf{w}^{\mathrm{P1,LO}} + m_{2}\mathbf{w}^{\mathrm{P2}})$ capped at gross $\le 2.0\times$; hold across $d_{T_m-4} \dots d_{T_m}$.
+  \end{enumerate}
+  \item \textbf{On all other trading days:} No trading ($\text{turnover} = 0$); allow portfolio weights to drift naturally with market returns.
+\end{enumerate}
+\end{algobox}
+
+% =========================================================================
+% SECTION 5: MAIN EMPIRICAL RESULTS & MECHANISM VERIFICATION
+% =========================================================================
+\section{Main Empirical Results and Mechanism Verification}
+
+\subsection{Full-Sample, In-Sample, and Out-of-Sample Performance (2007--2026)}
+
+Table~\ref{tab:main_perf} presents complete risk, return, tail, and turnover statistics across the full 20-year horizon (2007--2026) and both decade subsamples (2007--2016 IS vs.\ 2017--2026 OOS), strictly net of 5~bps one-way transaction costs and 30~bps/yr short-borrow fees, with excess returns measured over exact lagged FRED daily T-bill rates. Figure~\ref{fig:equity_dd} plots cumulative log net wealth and underwater drawdowns.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Master Performance and Risk Summary (2007--2026, Net of 5~bps One-Way TC and 30~bps/yr Short Borrow).} All Sharpe ratios use exact excess returns over lagged daily FRED \texttt{DTB3}. \texttt{HAC $t$} is the Newey--West (5 lags) $t$-statistic on daily excess returns; 95\% Sharpe confidence intervals come from $B=5{,}000$ circular block bootstraps (21-day blocks). \texttt{TO$_{1\mathrm{w}}$} is annualized one-way turnover.}
+\label{tab:main_perf}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Strategy} & \textbf{IS SR} & \textbf{OOS SR} & \textbf{Full SR} & \textbf{Gross} & \textbf{CAGR} & \textbf{Vol} & \textbf{MaxDD} & \textbf{Calmar} & \textbf{Sortino} & \textbf{HAC $t$} & \textbf{TO$_{1\mathrm{w}}$} & \textbf{MaxGr} \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Panel A: Institutional Benchmarks}} \\
+\texttt{BM\_SPY} (US Equities)         & 0.39 & 0.68 & 0.53 & 0.53 & 10.47\% & 19.59\% & $-$55.19\% & 0.19 & 0.74 & 2.65 & 0.0 & 1.00 \\
+\texttt{BM\_60\_40} (SPY/IEF)          & 0.57 & 0.62 & 0.60 & 0.60 &  7.85\% & 11.00\% & $-$32.60\% & 0.24 & 0.85 & 2.89 & 0.1 & 1.00 \\
+\texttt{BM\_RiskParity} (Inv-Vol)      & 0.69 & 0.41 & 0.55 & 0.55 &  5.64\% &  7.68\% & $-$21.61\% & 0.26 & 0.77 & 2.38 & 0.5 & 1.00 \\
+\texttt{BM\_Classic\_TSMOM} (12m LS)   & 0.65 & 0.42 & 0.54 & 0.59 &  6.81\% & 10.29\% & $-$19.96\% & 0.34 & 0.75 & 2.50 & 3.5 & 2.18 \\
+\texttt{BM\_Raw\_DualMom5} (Close LO)  & 0.83 & 0.75 & 0.79 & 0.82 &  9.26\% &  9.84\% & $-$12.86\% & 0.72 & 1.10 & 3.66 & 2.7 & 1.00 \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Panel B: Individual Pillars and Falsification Test}} \\
+\texttt{Falsify\_DiscreteJump} (LO)    & 0.31 & 0.10 & 0.21 & 0.28 &  3.31\% & 10.22\% & $-$23.91\% & 0.14 & 0.29 & 0.99 & 6.3 & 1.00 \\
+\texttt{Pillar1\_SPE\_LO} (Top-5)      & 0.74 & 0.79 & 0.77 & 0.80 &  8.97\% &  9.77\% & $-$15.18\% & 0.59 & 1.06 & 3.55 & 3.0 & 1.00 \\
+\texttt{Pillar1\_SPE\_LS} (Vol-Tgt)    & 0.80 & 0.51 & 0.66 & 0.71 &  8.57\% & 11.07\% & $-$14.19\% & 0.60 & 0.92 & 3.14 & 5.1 & 1.94 \\
+\texttt{Pillar2\_MERF} (Push $T{-}4..T$)& 0.77 & 0.85 & 0.79 & 1.05 &  4.93\% &  4.19\% &  $-$4.98\% & 0.99 & 1.31 & 4.01 & 10.6 & 1.50 \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Panel C: Unified Dual-Friction Strategies}} \\
+\textbf{\texttt{DF-LO}} (UCITS 0\%-Lev) & \textbf{1.01} & \textbf{0.93} & \textbf{0.97} & 1.04 & \textbf{11.48\%} & 10.05\% & $-$13.56\% & 0.85 & 1.39 & 4.47 & \textbf{6.6} & \textbf{1.00} \\
+\textbf{\texttt{DF-CA}} (\textbf{Primary}, Causal RP) & \textbf{1.05} & \textbf{1.16} & \textbf{1.11} & 1.29 & \textbf{10.68\%} & \textbf{8.03\%} & \textbf{$-$10.69\%} & \textbf{1.00} & \textbf{1.64} & \textbf{5.22} & 14.8 & 2.00 \\
+\texttt{DF-CA\_Static} (Fixed 0.75/1.0)& 1.07 & 1.08 & 1.07 & 1.22 & 10.81\% &  8.42\% & $-$12.34\% & 0.88 & 1.57 & 5.08 & 12.6 & 2.25 \\
+\textbf{\texttt{DF-AR}} (Abs.\ Return) & \textbf{1.11} & \textbf{0.92} & \textbf{1.02} & 1.22 &  9.70\% &  7.86\% &  \textbf{$-$8.51\%} & \textbf{1.14} & 1.50 & 4.94 & 15.5 & 2.20 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_equity_drawdowns.pdf}
+  \caption{\textbf{Cumulative Net Wealth (Log Scale) and Underwater Drawdowns, 2007--2026.} Vertical dashed line marks the strict 10-year In-Sample (2007--2016) / 10-year Out-of-Sample (2017--2026) boundary. Shaded bands highlight the 2008 Global Financial Crisis, 2020 COVID-19 shock, and 2022 inflation/rate bear market. All curves are net of 5~bps one-way TC and 30~bps/yr short borrow costs.}
+  \label{fig:equity_dd}
+\end{figure}
+
+Four empirical findings stand out immediately from Table~\ref{tab:main_perf}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Zero out-of-sample degradation on the primary strategy:} \texttt{DF-CA} posts a net Sharpe ratio of $1.05$ in 2007--2016 and \emph{improves} to $1.16$ out-of-sample in 2017--2026 ($1.11$ full-sample; circular block-bootstrap $95\%$ CI $[0.73, 1.52]$, one-sided $p < 0.0001$; OOS $95\%$ CI $[0.62, 1.74]$, $p < 0.0001$). Its Newey--West HAC $t$-statistic reaches $5.22$, exceeding Harvey, Liu, and Zhu's (2016) stringent $t > 3.0$ multiple-testing hurdle by over 70\%.
+  \item \textbf{Near-theoretical $\sqrt{2}$ orthogonality boost:} Combining Pillar~1 (\texttt{SPE-LO}, net SR $0.77$) and Pillar~2 (\texttt{MERF}, net SR $0.79$) at correlation $\rho = -0.02$ produces a theoretical equal-risk Sharpe of $(0.77 + 0.79)/\sqrt{2(1 - 0.02)} = 1.114$, matching our realized causal \texttt{DF-CA} net Sharpe of $1.11$ to two decimal places. Static equal-risk weights (\texttt{DF-CA\_Static}) deliver an almost identical $1.07$ net Sharpe ($1.07$ IS, $1.08$ OOS), proving that performance is not an artifact of dynamic sleeve sizing.
+  \item \textbf{Skewness, drawdown duration, and calendar consistency:} While standalone trend-following suffers negative skewness (\texttt{SPE-LO}: $-0.52$; Classic TSMOM: $-0.34$), \texttt{MERF} exhibits strongly positive daily skewness ($+1.61$) because sharp cross-asset dislocations widen institutional rebalancing flows. Integrating both pillars flips portfolio daily skewness positive to $+0.15$ (\texttt{DF-CA}) and $+0.10$ (\texttt{DF-AR}), shrinks daily $95\%$ CVaR to $-1.19\%$ (vs.\ $-3.01\%$ for SPY and $-1.67\%$ for 60/40), cuts longest underwater drawdown duration from $1{,}223$ trading days (SPY) and $710$ days (60/40) to just \textbf{212 trading days} (\texttt{DF-CA}) and \textbf{202 days} (\texttt{DF-AR}), and delivers \textbf{70.0\% positive months} and \textbf{20 out of 20 positive calendar years} (Figure~\ref{fig:calendar_regimes}A).
+  \item \textbf{Full investability at 0\% leverage and at zero beta:} The zero-leverage, zero-shorting UCITS implementation (\texttt{DF-LO}) compounds at \textbf{11.48\% CAGR}---beating SPY's 10.47\% CAGR at half the volatility (10.05\% vs.\ 19.59\%) and one-quarter the maximum drawdown ($-13.56\%$ vs.\ $-55.19\%$)---with only $6.6\times$ one-way annual turnover and $0.97$ net Sharpe ($1.01$ IS, $0.93$ OOS). Meanwhile, \texttt{DF-AR} cuts maximum drawdown to single digits ($-8.51\%$, Calmar $1.14$, net Sharpe $1.02$) at zero equity and bond beta.
+\end{itemize}
+
+\subsection{Direct Falsification of Both Economic Mechanisms}
+
+A high backtest Sharpe ratio alone is insufficient without direct evidence that the hypothesized economic mechanisms---not incidental beta or data mining---drive returns. Figure~\ref{fig:mechanisms} and Table~\ref{tab:event_study} present our two direct falsification tests.
+
+\paragraph{Pillar 1 Falsification (Smooth vs.\ Discrete-Jump Winners).}
+Conditioning strictly on assets with \emph{positive raw multi-horizon momentum} ($z_{\mathrm{raw}} > 0$), we contrast selecting the most continuous paths (\texttt{SPE-LO}) against selecting the most discrete, jumpy paths (\texttt{Falsify\_DiscreteJump}, bottom-4 SPE among positive-momentum assets). Figure~\ref{fig:mechanisms}A shows a dramatic structural chasm: \texttt{SPE-LO} delivers $0.77$ full-sample net Sharpe ($0.79$ OOS, $8.97\%$ CAGR), whereas \texttt{Falsify\_DiscreteJump} collapses to $0.21$ net Sharpe ($0.10$ OOS, $3.31\%$ CAGR, HAC $t = 0.99$, indistinguishable from cash), confirming \textbf{H1}. Notably, in a separate out-of-universe check across nine US equity sector ETFs (\texttt{XLB}--\texttt{XLY}, 2000--2026) where all assets share a dominant common equity factor ($\bar{\rho} \approx 0.75$), smooth-vs.-discrete dispersion narrows sharply ($0.45$ vs.\ $0.44$ Sharpe), confirming that path-continuity filtering specifically exploits \emph{cross-asset macroeconomic heterogeneity} rather than intra-equity market noise.
+
+\paragraph{Pillar 2 Event Study and Asymmetric Arbitrage Decay (2003--2026).}
+Table~\ref{tab:event_study} and Figure~\ref{fig:mechanisms}B map the exact daily counter-drift return profile across offsets $T-6$ through $T+5$ relative to month-end ($T$) over 287 consecutive months (2003--2026), freezing the MTD equity--bond spread conservatively at $T-7$ (two full days prior to $T-4$). Prior to $T-4$, daily returns are noise ($T-6$: $-8.38$~bps, $t = -1.29$; $T-5$: $+1.76$~bps, $t = 0.26$). Inside the five-day institutional rebalancing window ($T-4\dots T$), every single day is positive, peaking on $T-3$ ($+21.90$~bps, $t = 3.00$) and month-end $T$ ($+17.70$~bps, $t = 3.56$, $60.6\%$ win rate), summing to $+56.6$~bps/month. Immediately after the month-end reporting deadline passes on $T+1$, more than half of the price impact reverses in a single day ($-30.40$~bps, $t = -3.83$, $62.4\%$ reversal frequency)---textbook microstructure proof of non-informational forced price pressure (Shleifer, 1986; Duffie, 2010).
+
+Crucially, splitting Table~\ref{tab:event_study} into IS (2007--2016) and OOS (2017--2026) confirms \textbf{H2}: the unconstrained $T+1$ snapback shrank by $69\%$ post-2016 (from $-53.00$~bps, $t = -3.20$ to $-16.30$~bps, $t = -1.99$; standalone net-of-cost Sharpe collapsing from $0.88$ to $0.02$), while the mandatory $T-4\dots T$ push remained intact ($+49.1$~bps/mo OOS, standalone net Sharpe rising from $0.77$ IS to $0.85$ OOS). Moreover, in a completely disjoint \emph{international out-of-universe} test pitting Japan, Germany, and UK equities (\texttt{EWJ}, \texttt{EWG}, \texttt{EWU}) against \texttt{AGG} and \texttt{IEF}, the mandatory $T-4\dots T$ push generates $0.55$ full-sample net Sharpe ($0.61$ IS, $0.49$ OOS, $t = 2.46$, $-4.34\%$ MaxDD), while international $T+1$ snapback decays to $-0.25$ OOS. Finally, during the pre-sample 2003--2006 era---before target-date funds and passive multi-asset ETFs scaled from under \$100~billion to over \$4~trillion---the rebalancing push was modestly positive ($0.11$--$0.17$ Sharpe), consistent with institutional AUM growth driving the modern magnitude of the effect.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_economic_mechanisms.pdf}
+  \caption{\textbf{Direct Empirical Verification of Both Institutional Frictions.} Panel~A contrasts smooth-path winners (\texttt{SPE-LO}) against discrete-jump winners having identical positive raw momentum (3.7$\times$ full-sample Sharpe spread; 0.79 vs.\ 0.10 OOS). Panel~B displays the daily event study of counter-drift equity--bond returns around month-end ($T$) across 2007--2016 (IS) and 2017--2026 (OOS), illustrating the persistent mandatory $T-4\dots T$ rebalancing push and the post-2016 arbitrage decay of the unconstrained $T+1$ snapback.}
+  \label{fig:mechanisms}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Month-End Institutional Rebalancing Event Study (287 Months, 2003--2026).} Daily counter-drift returns $-\operatorname{sign}(\Delta^{\mathrm{MTD}})\tanh(|\Delta^{\mathrm{MTD}}|/0.04)\cdot(r_{E,d} - r_{B,d})$ in basis points per day for core equity (\texttt{SPY}, \texttt{IWM}, \texttt{EFA}) vs.\ bond (\texttt{TLT}, \texttt{IEF}, \texttt{LQD}) baskets, with MTD drift frozen conservatively at $T-7$. Bold window $T-4\dots T$ is the mandatory institutional rebalancing window.}
+\label{tab:event_study}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Day Offset} & $T{-}6$ & $T{-}5$ & $\mathbf{T{-}4}$ & $\mathbf{T{-}3}$ & $\mathbf{T{-}2}$ & $\mathbf{T{-}1}$ & $\mathbf{T\,(ME)}$ & $T{+}1$ & $T{+}2$ & $T{+}3$ & $T{+}4$ & $T{+}5$ \\
+\midrule
+Mean (bps, All)  & $-8.38$ & $+1.76$ & $+4.91$ & $\mathbf{+21.90}$ & $+5.12$ & $+6.96$ & $\mathbf{+17.70}$ & $\mathbf{-30.40}$ & $-2.50$ & $-2.09$ & $-10.59$ & $+9.76$ \\
+$t$-stat (All)   & $-1.29$ & $+0.26$ & $+0.82$ & $\mathbf{+3.00}$  & $+0.90$ & $+1.29$ & $\mathbf{+3.56}$  & $\mathbf{-3.83}$  & $-0.42$ & $-0.34$ & $-1.53$  & $+1.85$ \\
+Win Rate (\%)    & 49.5 & 48.8 & 56.8 & 53.7 & 51.9 & 51.6 & \textbf{60.6} & \textbf{37.6} & 44.6 & 48.8 & 46.3 & 53.7 \\
+\midrule
+Mean (IS 07--16) & $-17.28$ & $+0.16$ & $-8.67$  & $+37.73$ & $+8.64$ & $+19.27$ & $+17.92$ & $-53.00$ & $-0.85$ & $-11.19$ & $-15.73$ & $+21.02$ \\
+Mean (OOS 17--26)& $-1.82$  & $+1.13$ & $+17.39$ & $+8.94$  & $+8.30$ & $-0.68$  & $+15.11$ & $-16.30$ & $-1.08$ & $+3.38$  & $-3.47$  & $+4.60$  \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Component Ablation and Cross-Asset Attribution}
+
+Table~\ref{tab:ablation} decomposes both the incremental architectural gains (Panel~A) and the excess-return attribution across all five asset-class buckets (Panel~B). Replacing static 60/40 ($0.60$ Sharpe, $-32.6\%$ MaxDD) with monthly cash-funded \texttt{SPE-LO} cuts drawdown in half ($-15.2\%$) and lifts net Sharpe to $0.77$. Adding orthogonal month-end rebalancing flows via zero-leverage tilting (\texttt{DF-LO}) raises net Sharpe by $+0.20$ to $0.97$ and lifts 8-factor alpha from $+2.27\%$ ($t = 1.64$) to $+4.21\%$ ($t = 2.89$). Moving to full causal 50/50 risk parity (\texttt{DF-CA}) further elevates net Sharpe to $1.11$ ($+0.51$ over 60/40 and $+0.57$ over classic TSMOM), halves maximum drawdown again to $-10.69\%$, and boosts 8-factor alpha to $+5.07\%$/yr ($t = 3.76$). Panel~B confirms genuine multi-asset breadth: every single asset class---US equities/REITs ($+3.95\%$), international equities ($+2.94\%$), sovereign Treasuries ($+1.64\%$), credit/TIPS ($+1.05\%$), gold/commodities ($+0.83\%$), and T-bill collateral ($+1.59\%$)---contributes positively to \texttt{DF-CA}, \texttt{DF-LO}, and \texttt{DF-AR}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Incremental Ablation Study and Asset-Class Return Attribution (2007--2026).} Panel~A shows marginal performance gains at each design step. Panel~B reports annualized gross excess-return contributions ($\text{mean}(\sum_{i\in g} w_{i,t}(r_{i,t}-r_{f,t}))\times 252$) and average absolute sleeve weights across all five macro buckets plus T-bill collateral.}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{\hspace{1.4em}}lrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel A: Stepwise Architecture Ablation (Net, 2007--2026)}} & \multicolumn{5}{@{}l}{\textbf{Panel B: Annualized Asset-Class Attribution}} \\
+\cmidrule(r{1.4em}){1-6}\cmidrule{7-11}
+\textbf{Specification} & \textbf{SR} & \textbf{OOS} & \textbf{MaxDD} & \textbf{FF8 $\alpha$} & \textbf{$t$} & \textbf{Macro Sleeve} & \multicolumn{2}{c}{\texttt{DF-CA}} & \multicolumn{2}{c}{\texttt{DF-AR}} \\
+\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+ & & & & & & & \textbf{Contrib.} & \textbf{$|w|$} & \textbf{Contrib.} & \textbf{$|w|$} \\
+\midrule
+0. Static 60/40 Benchmark          & 0.60 & 0.62 & $-$32.6\% & ---     & ---  & US Equities \& REITs & $+$3.95\% & 24.9\% & $+$3.22\% & 25.2\% \\
+1. Classic 12m TSMOM (CTA)         & 0.54 & 0.42 & $-$20.0\% & ---     & ---  & Intl.\ Equities      & $+$2.94\% & 11.3\% & $+$2.83\% & 12.3\% \\
+2. + Pillar 1 (\texttt{SPE-LO}, 0\% Lev) & 0.77 & 0.79 & $-$15.2\% & $+$2.27\% & 1.64 & Sovereign Bonds      & $+$1.64\% & 15.2\% & $+$1.32\% & 23.5\% \\
+3. + Pillar 2 Tilt (\texttt{DF-LO}, 0\%) & 0.97 & 0.93 & $-$13.6\% & $+$4.21\% & 2.89 & Credit \& TIPS       & $+$1.05\% & 21.7\% & $+$1.25\% & 33.4\% \\
+4. + Pillar 2 Causal RP (\texttt{DF-CA}) & \textbf{1.11} & \textbf{1.16} & \textbf{$-$10.7\%} & \textbf{$+$5.07\%} & \textbf{3.76} & Gold \& Commodities  & $+$0.83\% &  6.5\% & $+$1.01\% & 10.8\% \\
+5. + Long--Short P1 (\texttt{DF-AR})     & 1.02 & 0.92 & \textbf{$-$8.5\%}  & \textbf{$+$5.15\%} & \textbf{3.94} & T-Bill Collateral    & $+$1.59\% & 100.0\% & $+$1.59\% & 100.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =========================================================================
+% SECTION 6: FACTOR SPANNING, MULTIPLE TESTING, AND CRISIS ATTRIBUTION
+% =========================================================================
+\section{Factor Spanning, Multiple-Testing Audit, and Regime Attribution}
+
+\subsection{Eight-Factor Institutional Spanning Regressions}
+
+To verify whether Dual-Friction returns represent genuine structural alpha rather than repackaged equity, duration, or trend-following betas, we estimate four nested factor spanning regressions on daily net excess returns with Newey--West HAC standard errors (5 lags): CAPM (\texttt{Mkt-RF}), Fama--French 5-Factor (2015), Carhart 6-Factor (\texttt{FF5 + Mom}), and an \emph{8-Factor Institutional Model} adding intermediate US Treasury excess returns (\texttt{IEF $-$ RF}) and classic Moskowitz--Ooi--Pedersen (2012) TSMOM (\texttt{FF5 + Mom + Bond\_IEF + TSMOM}).
+
+Table~\ref{tab:spanning} confirms \textbf{H5} decisively. Even against all eight institutional factors simultaneously, \texttt{DF-CA} delivers \textbf{$+5.07\%$/yr annualized alpha} ($t = 3.76$, $p = 0.0002$, adjusted $R^2 = 0.36$), and its out-of-sample alpha \emph{increases} to \textbf{$+6.13\%$/yr} ($t = 3.27$) over 2017--2026. The absolute-return variant \texttt{DF-AR} delivers \textbf{$+5.15\%$/yr} eight-factor alpha ($t = 3.94$; OOS $+5.10\%$, $t = 2.77$) with statistically zero exposure to equity markets ($\beta_{\mathrm{Mkt}} = -0.01$, $t = -0.6$), SMB ($0.00$), HML ($+0.01$), RMW ($0.00$), CMA ($-0.03$), equity momentum ($0.00$), and Treasury duration ($\beta_{\mathrm{IEF}} = +0.03$, $t = 1.2$). Even the 0\%-leverage UCITS portfolio \texttt{DF-LO} posts $+4.21\%$/yr eight-factor alpha ($t = 2.89$; OOS $+5.14\%$, $t = 2.88$). Finally, standalone \texttt{Pillar2\_MERF} achieves $R^2 = 0.01$ ($0.00$ out-of-sample) with $+3.01\%$/yr pure orthogonal alpha ($t = 3.68$), proving that month-end institutional rebalancing flows are completely unspanned by existing equity, bond, or CTA factor premia.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Factor Spanning Regressions (Newey--West HAC, 5 Lags, 2007--2026).} Annualized daily intercepts ($\hat{\alpha}\times 252$, in \%) and HAC $t$-statistics in parentheses across CAPM, FF5, FF6 (\texttt{FF5+Mom}), and 8-Factor Institutional (\texttt{FF6 + Bond\_IEF + Classic TSMOM}). Factor sample spans January~2007--October~2026 (latest Kenneth French release).}
+\label{tab:spanning}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Strategy} & \textbf{Period} & \textbf{CAPM $\alpha$} & \textbf{FF5 $\alpha$} & \textbf{FF6 $\alpha$} & \textbf{FF8 $\alpha$} & \textbf{$\beta_{\mathrm{Mkt}}$} & \textbf{$\beta_{\mathrm{IEF}}$} & \textbf{$\beta_{\mathrm{TSMOM}}$} & \textbf{Adj.\ $R^2$} \\
+\midrule
+\texttt{DF-CA} (Primary) & Full (07--26) & 7.31 (4.61) & 7.36 (4.69) & 7.09 (4.60) & \textbf{5.07 (3.76)} & $+0.14$ & $+0.27$ & $+0.32$ & 0.36 \\
+                         & IS (07--16)   & 7.69 (3.43) & 7.29 (3.30) & 7.24 (3.33) & 4.16 (2.16) & $+0.10$ & $+0.25$ & $+0.35$ & 0.29 \\
+                         & OOS (17--26)  & 6.72 (3.02) & 7.08 (3.21) & 6.76 (3.13) & \textbf{6.13 (3.27)} & $+0.17$ & $+0.29$ & $+0.29$ & 0.47 \\
+\midrule
+\texttt{DF-LO} (UCITS)   & Full (07--26) & 7.45 (3.85) & 7.59 (4.01) & 7.16 (3.86) & \textbf{4.21 (2.89)} & $+0.22$ & $+0.38$ & $+0.48$ & 0.56 \\
+                         & OOS (17--26)  & 5.93 (2.34) & 6.54 (2.66) & 6.05 (2.53) & \textbf{5.14 (2.88)} & $+0.25$ & $+0.40$ & $+0.44$ & 0.68 \\
+\midrule
+\texttt{DF-AR} (AbsRet)  & Full (07--26) & 7.48 (4.60) & 7.43 (4.62) & 7.09 (4.54) & \textbf{5.15 (3.94)} & $\mathbf{-0.01}$ & $\mathbf{+0.03}$ & $+0.47$ & 0.37 \\
+                         & IS (07--16)   & 8.64 (3.78) & 8.11 (3.59) & 8.04 (3.68) & 5.15 (2.77) & $-0.02$ & $+0.04$ & $+0.48$ & 0.35 \\
+                         & OOS (17--26)  & 6.29 (2.71) & 6.50 (2.80) & 6.10 (2.71) & \textbf{5.10 (2.77)} & $-0.00$ & $+0.02$ & $+0.45$ & 0.41 \\
+\midrule
+\texttt{Pillar1\_SPE\_LO}& Full (07--26) & 5.65 (2.96) & 5.82 (3.11) & 5.36 (2.94) & 2.27 (1.64) & $+0.18$ & $+0.36$ & $+0.53$ & 0.58 \\
+\texttt{Pillar2\_MERF}   & Full (07--26) & 3.02 (3.69) & 2.99 (3.66) & 3.00 (3.66) & \textbf{3.01 (3.68)} & $+0.02$ & $+0.03$ & $-0.02$ & \textbf{0.01} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Multiple-Testing Audit and Deflated Sharpe Ratio}
+
+Following Bailey and L\'opez de Prado (2014), we evaluate the exact \emph{Probabilistic Sharpe Ratio} ($\text{PSR}(0)$) and \emph{Deflated Sharpe Ratio} ($\text{DSR}(N)$), accounting for non-normal skewness $\hat{\gamma}_3$, kurtosis $\hat{\gamma}_4$, sample length $T = 5{,}022$ daily observations, and selection bias across multiple trials:
+\begin{align}
+  \mathrm{DSR}(N) &\;=\; \Phi\!\left(\frac{(\widehat{\mathrm{SR}} - \widehat{\mathrm{SR}}^*_N)\sqrt{T - 1}}{\sqrt{1 - \hat{\gamma}_3 \widehat{\mathrm{SR}} + \frac{\hat{\gamma}_4 - 1}{4}\widehat{\mathrm{SR}}^2}}\right), \nonumber \\
+  \widehat{\mathrm{SR}}^*_N &\;=\; \sqrt{\mathbb{V}[\widehat{\mathrm{SR}}_n]}\left[(1 - \gamma)\Phi^{-1}\!\left(1 - \frac{1}{N}\right) + \gamma\,\Phi^{-1}\!\left(1 - \frac{1}{Ne}\right)\right],
+  \label{eq:dsr}
+\end{align}
+where $\gamma \approx 0.5772$ is the Euler--Mascheroni constant and $\mathbb{V}[\widehat{\mathrm{SR}}_n]$ is the empirical cross-sectional variance of all screened trial Sharpe ratios. Across our entire documented exploration log (64 strategy variants spanning four hypothesis families; Appendix~A), the empirical trial standard deviation is $0.173$ annualized Sharpe ($\mathbb{V} = 0.0299$). Table~\ref{tab:dsr} reports PSR, DSR at our actual trial count ($N = 64$), and conservative stress tests at $N = 100$ and $N = 250$, alongside 5,000-replication circular block-bootstrap confidence intervals.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Multiple-Testing Audit: Deflated Sharpe Ratio (Bailey \& L\'opez de Prado, 2014) and Circular Block Bootstrap ($B=5{,}000$, 21-Day Blocks).} Empirical trial variance $\mathbb{V}[\widehat{\mathrm{SR}}_n] = 0.0299$ is computed directly from all $N=64$ screened research trials (Appendix~A).}
+\label{tab:dsr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Strategy} & \textbf{Net SR} & \textbf{Skew} & \textbf{Ex.\ Kurt.} & \textbf{PSR(0)} & \textbf{DSR ($N{=}64$)} & \textbf{DSR ($N{=}100$)} & \textbf{DSR ($N{=}250$)} & \textbf{95\% Boot CI} \\
+\midrule
+\textbf{\texttt{DF-CA} (Primary)} & \textbf{1.11} & $+0.15$ & 8.79 & \textbf{100.00\%} & \textbf{99.91\%} & \textbf{99.86\%} & \textbf{99.70\%} & $[0.73,\; 1.52]$ \\
+\textbf{\texttt{DF-AR} (AbsRet)}  & \textbf{1.02} & $+0.10$ & 7.90 & \textbf{100.00\%} & \textbf{99.65\%} & \textbf{99.50\%} & \textbf{99.03\%} & $[0.64,\; 1.40]$ \\
+\textbf{\texttt{DF-LO} (UCITS)}   & \textbf{0.97} & $-0.17$ & 5.75 & \textbf{100.00\%} & \textbf{99.37\%} & \textbf{99.11\%} & \textbf{98.36\%} & $[0.56,\; 1.41]$ \\
+\texttt{Pillar2\_MERF}            & 0.79 & $+1.61$ & 28.02 & 99.99\% & 96.01\% & 94.77\% & 91.59\% & $[0.46,\; 1.13]$ \\
+\texttt{Pillar1\_SPE\_LO}         & 0.77 & $-0.52$ & 3.99 & 99.96\% & 94.14\% & 92.57\% & 88.70\% & $[0.36,\; 1.18]$ \\
+\midrule
+\texttt{BM\_60\_40}               & 0.60 & $-0.06$ & 11.27 & 99.61\% & 79.87\% & 76.21\% & 68.32\% & $[0.19,\; 1.03]$ \\
+\texttt{BM\_Classic\_TSMOM}       & 0.54 & $-0.34$ & 4.70 & 99.14\% & 71.49\% & 67.15\% & 58.26\% & $[0.15,\; 0.95]$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+All three unified implementations clear the $98\%$ DSR bar even when penalized for 250 hypothetical trials (\texttt{DF-CA}: $99.70\%$; \texttt{DF-AR}: $99.03\%$; \texttt{DF-LO}: $98.36\%$), whereas 60/40 and Classic TSMOM drop to $68.3\%$ and $58.3\%$. Importantly, \texttt{DF-CA}'s positive skewness ($+0.15$) actually \emph{reduces} the variance of its Sharpe estimator relative to negatively skewed momentum strategies, further bolstering statistical confidence.
+
+\subsection{Crisis Stress Regimes and Macro-Correlation Complementarity}
+
+Figure~\ref{fig:rolling_crises} and Table~\ref{tab:crises} dissect performance across the six defining market regimes of 2007--2026 alongside rolling 3-year Sharpe ratios. Unlike passive equity/bond portfolios or single-regime defensive overlays that bleed during expansions, Dual-Friction preserves capital in \emph{both} deflationary growth crashes (2008 GFC, 2011 Euro crisis, 2020 COVID) \emph{and} inflationary rate shocks (2022) while outperforming 60/40 during the 2023--2026 expansion ($+63.6\%$ vs.\ $+56.8\%$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_rolling_sharpe_crises.pdf}
+  \caption{\textbf{Rolling 3-Year Net Sharpe Ratio (2010--2026) and Crisis / Macro Regime Attribution.} Panel~A demonstrates that \texttt{DF-CA} maintains strictly positive rolling 3-year net Sharpe across virtually every single window since 2010, avoiding the multi-year droughts suffered by Classic TSMOM (2018--2020) and 60/40 (2022--2025). Panel~B compares cumulative net returns across six major historical regimes.}
+  \label{fig:rolling_crises}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Cumulative Net Returns Across Six Major Historical Regimes (2007--2026).} Peak-to-trough equity/bond stress windows plus the 2023--2026 AI and monetary-policy cycle.}
+\label{tab:crises}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Historical Regime} & \textbf{Window} & \textbf{SPY} & \textbf{60/40} & \textbf{TSMOM} & \textbf{\texttt{DF-LO}} & \textbf{\texttt{DF-CA}} & \textbf{\texttt{DF-AR}} \\
+\midrule
+2008 Global Financial Crisis   & 2007-10-09 -- 2009-03-09 & $-$54.8\% & $-$32.3\% & $+$23.6\% & \textbf{$+$18.5\%} & \textbf{$+$6.3\%} & \textbf{$+$19.5\%} \\
+2011 Euro / US Downgrade       & 2011-05-02 -- 2011-10-03 & $-$18.6\% &  $-$6.7\% &  $+$9.3\% &  $+$8.6\% & \textbf{$+$9.4\%} & \textbf{$+$9.3\%} \\
+2018 Volmageddon \& Q4 Selloff & 2018-01-26 -- 2018-12-24 & $-$15.7\% &  $-$8.7\% & $-$10.5\% &  $-$6.2\% & \textbf{$-$1.0\%} & \textbf{$+$1.4\%} \\
+2020 COVID-19 Pandemic Crash   & 2020-02-19 -- 2020-04-30 & $-$13.2\% &  $-$4.9\% &  $+$0.7\% &  $+$1.7\% & \textbf{$+$4.1\%} & \textbf{$+$5.5\%} \\
+2022 Inflation \& Rate Shock   & 2022-01-03 -- 2022-10-12 & $-$24.1\% & $-$20.8\% & $+$11.6\% &  $-$4.6\% & \textbf{$-$0.0\%} & \textbf{$+$14.6\%} \\
+2023--2026 AI / Rate Cycle     & 2023-01-03 -- 2026-12-17 & $+$97.2\% & $+$56.8\% & $+$19.1\% & \textbf{$+$63.7\%} & \textbf{$+$63.6\%} & $+$32.2\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Figure~\ref{fig:calendar_regimes} reveals the exact macro-structural reason for this all-weather resilience (confirming \textbf{H4}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Panel A (20/20 Positive Calendar Years):} \texttt{DF-CA} never experienced a single losing calendar year between 2007 and 2026, earning $+5.8\%$ in 2008, $+21.8\%$ in 2011, $+8.3\%$ in 2018, $+11.9\%$ in 2020, $+1.1\%$ in 2022, $+13.0\%$ in 2024, $+22.8\%$ in 2025, and $+8.3\%$ in 2026.
+  \item \textbf{Panel B (Stock--Bond Correlation and VIX Complementarity):} Conditioning on lagged 63-day realized stock--bond correlation $\rho_{\mathrm{SB}}$ (Campbell, Pflueger, and Viceira, 2020), during positive-correlation inflation days ($\rho_{\mathrm{SB}} \ge 0$, $n = 1{,}085$ days), Classic TSMOM collapses to $0.01$ Sharpe and \texttt{SPE-LO} moderates to $0.20$, while \texttt{MERF} holds firm at \textbf{0.72 Sharpe}, lifting \texttt{DF-CA} to $0.57$ (beating 60/40's $0.38$). Similarly, during low-volatility calm markets ($\text{VIX} < 15$, $n = 1{,}560$ days), Classic TSMOM turns negative ($-0.04$), while \texttt{MERF} generates \textbf{0.79 Sharpe}, keeping \texttt{DF-CA} productive at $0.63$. In high-volatility stress ($\text{VIX} \ge 25$, $n = 892$ days), both pillars surge (\texttt{SPE-LO}: $1.15$, \texttt{MERF}: $1.34$), compounding \texttt{DF-CA} to \textbf{1.62 Sharpe} (and \texttt{DF-LO} to \textbf{1.70}).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig6_monthly_calendar_and_regimes.pdf}
+  \caption{\textbf{Monthly Return Calendar (2007--2026) and Conditional Macro-Regime Sharpe Ratios.} Panel~A shows all 240 monthly and 20 annual net returns of \texttt{DF-CA} (20/20 positive calendar years). Panel~B splits daily returns by lagged 63-day stock--bond correlation ($\rho_{\mathrm{SB}}$) and lagged CBOE VIX level, highlighting how Pillar~2 (\texttt{MERF}) rescues Pillar~1 in positive-correlation and low-VIX regimes while accelerating during crisis volatility.}
+  \label{fig:calendar_regimes}
+\end{figure}
+
+% =========================================================================
+% SECTION 7: ROBUSTNESS, EXECUTION REALISM, AND CAPACITY
+% =========================================================================
+\section{Robustness, Execution Realism, and Institutional Capacity}
+
+\subsection{Parameter Stability Surfaces and Signal-Delay Immunity}
+
+A hallmark of genuinely economic signals is a broad, smooth parameter plateau rather than an isolated peak. Figure~\ref{fig:surfaces} plots three two-dimensional Net Sharpe surfaces spanning 70 total parameter perturbations over 2007--2026, with red boxes highlighting our round baseline choices:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Panel A (Pillar 1 \texttt{SPE-LO}, Lookback $\times$ Top-$K$):} Across every lookback from 3~months to 12~months and $K \in \{4, 5, 6, 7, \text{All}\}$, net Sharpe remains firmly positive ($0.51$--$0.81$). Our multi-horizon $K=5$ baseline ($0.77$) sits centrally on the plateau, \emph{below} the ex-post peak ($0.81$ at $K=7$ or 6-month $K=5$).
+  \item \textbf{Panel B (Pillar 2 \texttt{MERF}, Information Cutoff Lag $\times$ Spread Scale):} Across all 20 cells covering cutoffs $T-5$, $T-6$, $T-7$, and $T-8$ (1 to 4 full trading days of delay before the rebalancing window) and spread scales $\delta \in \{2\%, 3\%, 4\%, 5\%, 6\%\}$, net Sharpe occupies an extraordinarily flat band of \textbf{0.69 to 0.82}. Even freezing the MTD drift signal \emph{four days before entering} ($T-8$) yields $0.72$ net Sharpe ($0.76$ OOS), confirming zero reliance on close-of-day speed or microstructure latency.
+  \item \textbf{Panel C (Unified \texttt{DF-CA}, Rebalancing Window $H \times K$):} Across all 12 interior cells with $H \in \{4, 5, 6\}$ trading days and $K \in \{4, 5, 6, 7\}$, \emph{every single configuration} achieves a net Sharpe ratio between \textbf{0.98 and 1.15}.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_parameter_surfaces.pdf}
+  \caption{\textbf{Parameter Sensitivity Stability Surfaces (Full-Sample Net Sharpe, 2007--2026).} Red boxes indicate the baseline round specification (multi-horizon 3/6/12m, $K=5$, cutoff $T-5$, $\delta=4\%$, $H=5$d). All 70 tested cells exhibit smooth, wide positive plateaus with zero sharp cliffs or cherry-picked boundary optima.}
+  \label{fig:surfaces}
+\end{figure}
+
+\subsection{Transaction Cost Breakeven, Orthogonality, and Capacity}
+
+Figure~\ref{fig:tc_corr}A evaluates net Sharpe across one-way transaction costs from $0$ to $50$~bps per leg (0 to 100~bps round-trip). Within the institutional ETF execution band of 1--5~bps (shaded green), \texttt{DF-CA} delivers $1.11$--$1.25$ net Sharpe and remains positive up to a \textbf{35~bps one-way (70~bps round-trip) breakeven cost}---7$\times$ our conservative 5~bps assumption and 15--30$\times$ institutional ETF/futures execution costs. Even more strikingly, because \texttt{DF-LO} avoids short-leg turnover ($\mathrm{TO}_{1\mathrm{w}} = 6.6\times$), it still achieves $+0.38$ net Sharpe at \emph{50~bps one-way} (breakeven $>75$~bps one-way). Figure~\ref{fig:tc_corr}B visualizes the full cross-strategy correlation matrix, spotlighting the $\rho = -0.02$ orthogonality between Pillar~1 and Pillar~2 and the $0.10$ correlation of \texttt{DF-AR} with 60/40.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_tc_breakeven_correlation.pdf}
+  \caption{\textbf{Transaction Cost Breakeven Curves and Cross-Strategy Return Correlation (2007--2026).} Panel~A plots full-sample net Sharpe against one-way execution costs (0--50~bps); green shading marks institutional ETF spreads (1--5~bps). Panel~B confirms strict orthogonality ($\rho = -0.02$, gold border) between Pillar~1 (\texttt{SPE-LO}) and Pillar~2 (\texttt{MERF}) and near-zero 60/40 correlation ($0.10$) for \texttt{DF-AR}.}
+  \label{fig:tc_corr}
+\end{figure}
+
+\paragraph{Institutional Capacity and Futures Scaling.}
+Using actual 2024--2026 ETF dollar volumes (Table~\ref{tab:universe}), the 12-ETF universe trades \$86.3~billion per day. Under a strict $1\%$ ADV participation limit on a 99th-percentile single-day rebalance, the ETF-only bottleneck is \texttt{DBC} (\$24.5M/day ADV $\Rightarrow$ \$10.7M strict 1\%-ADV cap, followed by \texttt{IEF} at \$19.4M and \texttt{VNQ} at \$40.5M). For institutional funds exceeding \$50M--\$500M AUM, two trivial implementation upgrades unlock multi-billion-dollar capacity without altering the economic signal: (i) replacing \texttt{DBC} with the higher-liquidity Invesco \texttt{PDBC} ETF or Bloomberg Commodity index futures, and (ii) executing the \texttt{MERF} equity--bond legs via CME E-mini S\&P 500 (\texttt{ES}), E-mini Russell 2000 (\texttt{RTY}), ICE MSCI EAFE/EM, and CBOT 10-Year/Ultra Treasury (\texttt{ZN}/\texttt{UB}) futures, which collectively trade over \$400~billion daily at sub-1~bp effective half-spreads, expanding capacity well beyond \$5~billion AUM while reducing \texttt{MERF} transaction drag by 60--80\%.
+
+\subsection{Limitations and Structural Risks}
+
+Transparent institutional research requires acknowledging three non-trivial risks:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Potential crowding in month-end rebalancing flows:} Just as fast-money arbitrage eroded the unconstrained $T+1$ snapback after 2016, increased crowding into month-end rebalancing estimates could compress the $T-4\dots T$ return spread or shift execution earlier in the month (indeed, Table~\ref{tab:event_study} already hints that OOS flow begins slightly earlier at $T-4$, $+17.39$~bps vs.\ $-8.67$~bps IS). However, because fiduciary mandates force ongoing policy rebalancing as target-date AUM continues expanding, total elimination is structurally unlikely.
+  \item \textbf{Simultaneous cross-asset liquidity freezes:} During abrupt 1--3 day exogenous liquidity shocks (e.g., March~2020 dash-for-cash), both equities and bonds can sell off simultaneously before monthly \texttt{SPE} signals rotate out of risk assets. Capping gross exposure ($\le 2.0\times$) and restricting \texttt{MERF} to five days per month mitigates, but cannot fully eliminate, gap risk.
+  \item \textbf{Tax friction for taxable retail accounts:} Because \texttt{DF-CA} realizes short-term trading gains on its monthly and month-end sleeves ($\mathrm{TO}_{1\mathrm{w}} = 14.8\times$), the strategy is best deployed inside tax-exempt institutional vehicles (pensions, endowments, UCITS/hedge funds, Section~1256 futures overlays, or IRA/401(k) accounts); taxable investors should prefer the lower-turnover \texttt{DF-LO} variant ($6.6\times$).
+\end{enumerate}
+
+% =========================================================================
+% SECTION 8: CONCLUSION
+% =========================================================================
+\section{Conclusion}
+
+We demonstrate that two simple, transparent, and economically grounded institutional frictions---slow-moving capital underreacting to path-continuous macroeconomic trends, and mechanical month-end policy rebalancing between global equities and investment-grade bonds---generate statistically independent cross-asset return premia ($\rho = -0.02$) across twenty years of liquid ETF data (2007--2026). Both mechanisms survive direct falsification: smooth-path winners outperform discrete-jump winners by a $3.7\times$ Sharpe spread ($0.77$ vs.\ $0.21$; $0.79$ vs.\ $0.10$ out-of-sample), while mandatory $T-4\dots T$ rebalancing flows persist at $0.79$ net Sharpe ($0.77$ IS, $0.85$ OOS) and generalize internationally even as unconstrained $T+1$ reversals were arbitraged away after 2016.
+
+Combining both pillars via strictly causal 50/50 volatility budgeting (\texttt{DF-CA}) delivers a $1.11$ net Sharpe ratio ($1.05$ IS, $1.16$ OOS), $10.68\%$ CAGR, $-10.69\%$ maximum drawdown, positive skewness ($+0.15$), $20/20$ positive calendar years, a $99.91\%$ Deflated Sharpe Ratio across all 64 screened configurations, and a $+5.07\%$/yr eight-factor spanning alpha ($t = 3.76$; OOS $+6.13\%$/yr, $t = 3.27$). Equally important for real-world deployment, the exact same dual-friction principle adapts seamlessly to regulated zero-leverage, zero-shorting mandates (\texttt{DF-LO}: $0.97$ net Sharpe, $11.48\%$ CAGR, $>75$~bps breakeven) and zero-beta portable-alpha mandates (\texttt{DF-AR}: $1.02$ net Sharpe, $-8.51\%$ maximum drawdown). In an era increasingly tempted by opaque black-box models, our evidence underscores that clean economic structure, strict zero-look-ahead discipline, and frequency-level orthogonality remain the most durable foundations of institutional alpha.
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1.8pt}
+
+\bibitem{bailey2014}
+Bailey, D.~H., and M.~L\'opez de Prado (2014). The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality. \textit{Journal of Portfolio Management}, 40(5), 94--107.
+
+\bibitem{barndorff2010}
+Barndorff-Nielsen, O.~E., S.~Kinnebrock, and N.~Shephard (2010). Measuring Downside Risk---Realised Semivariance. In \textit{Volatility and Time Series Econometrics: Essays in Honor of Robert F.~Engle}, Oxford University Press, 117--136.
+
+\bibitem{boons2020}
+Boons, M., F.~Duarte, F.~de Roon, and M.~Szymanowska (2020). Time-Varying Inflation Risk and Stock Returns. \textit{Journal of Financial Economics}, 136(2), 444--470.
+
+\bibitem{campbell2020}
+Campbell, J.~Y., C.~Pflueger, and L.~M.~Viceira (2020). Macroeconomic Drivers of Bond and Equity Risks. \textit{Journal of Political Economy}, 128(8), 3148--3185.
+
+\bibitem{carhart1997}
+Carhart, M.~M. (1997). On Persistence in Mutual Fund Performance. \textit{Journal of Finance}, 52(1), 57--82.
+
+\bibitem{da2014}
+Da, Z., U.~G.~Gurun, and M.~Warachka (2014). Frog in the Pan: Continuous Information and Momentum. \textit{Review of Financial Studies}, 27(7), 2171--2218.
+
+\bibitem{duffie2010}
+Duffie, D. (2010). Presidential Address: Asset Price Dynamics with Slow-Moving Capital. \textit{Journal of Finance}, 65(4), 1237--1267.
+
+\bibitem{etula2020}
+Etula, E., K.~Rinne, M.~Suominen, and L.~Vaittinen (2020). Dash for Cash: Month-End Liquidity Needs and the Predictability of Stock Returns. \textit{Review of Financial Studies}, 33(1), 75--111.
+
+\bibitem{fama2015}
+Fama, E.~F., and K.~R.~French (2015). A Five-Factor Asset Pricing Model. \textit{Journal of Financial Economics}, 116(1), 1--22.
+
+\bibitem{harvey2016}
+Harvey, C.~R., Y.~Liu, and H.~Zhu (2016). \dots and the Cross-Section of Expected Returns. \textit{Review of Financial Studies}, 29(1), 5--68.
+
+\bibitem{harvey2025}
+Harvey, C.~R., M.~Mazzoleni, and A.~Melone (2025). The Unintended Consequences of Rebalancing. \textit{SSRN Working Paper} (Quantpedia Awards 2025 First Place).
+
+\bibitem{lo2002}
+Lo, A.~W. (2002). The Statistics of Sharpe Ratios. \textit{Financial Analysts Journal}, 58(4), 36--52.
+
+\bibitem{lou2019}
+Lou, D., C.~Polk, and S.~Skouras (2019). A Tug of War: Overnight versus Intraday Expected Returns. \textit{Journal of Financial Economics}, 134(1), 192--213.
+
+\bibitem{moreira2017}
+Moreira, A., and T.~Muir (2017). Volatility-Managed Portfolios. \textit{Journal of Finance}, 72(4), 1611--1644.
+
+\bibitem{moskowitz2012}
+Moskowitz, T.~J., Y.~H.~Ooi, and L.~H.~Pedersen (2012). Time Series Momentum. \textit{Journal of Financial Economics}, 104(2), 228--250.
+
+\bibitem{newey1987}
+Newey, W.~K., and K.~D.~West (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. \textit{Econometrica}, 55(3), 703--708.
+
+\bibitem{politis1994}
+Politis, D.~N., and J.~P.~Romano (1994). The Stationary Bootstrap. \textit{Journal of the American Statistical Association}, 89(428), 1303--1313.
+
+\bibitem{shleifer1986}
+Shleifer, A. (1986). Do Demand Curves for Stocks Slope Down? \textit{Journal of Finance}, 41(3), 579--590.
+
+\bibitem{wiedemann2026}
+Wiedemann, T., and H.~Beckmeyer (2026). All Days Are Not Created Equal: Understanding Momentum by Learning to Weight Past Returns. \textit{SSRN Working Paper} (Quantpedia Awards 2026 First Place).
+
+\end{thebibliography}
+
+% =========================================================================
+% APPENDICES
+% =========================================================================
+\vspace{-0.2em}
+\appendix
+\section{Hypothesis Screening Audit Log (Multiple-Testing Transparency)}
+
+{\small To ensure strict scientific transparency and substantiate the trial count ($N = 64$, empirical Sharpe variance $\mathbb{V}[\widehat{\mathrm{SR}}_n] = 0.0299$) used in our Deflated Sharpe Ratio audit (Table~\ref{tab:dsr}), Table~\ref{tab:screening_audit} summarizes all four distinct economic hypothesis families evaluated on the 2007--2016 IS / 2017--2026 OOS split before committing to the Dual-Friction framework. Hypotheses that failed out-of-sample stability or economic falsification (such as overnight-only ETF momentum, static real-rate macro mappings during the 2023--2026 AI boom, pure turn-of-month equity inflows, and post-2016 $T+1$ snapback) were explicitly rejected rather than retroactively tuned.\par}
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Summary of Exploratory Hypothesis Families Screened Prior to Final Specification (2007--2026, Net of 5~bps TC).} All 64 logged trials across scripts \texttt{02}--\texttt{04} are included in the DSR multiple-testing penalty.}
+\label{tab:screening_audit}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.5cm}rrrrl@{}}
+\toprule
+\textbf{Family} & \textbf{Representative Tested Mechanism} & \textbf{Trials} & \textbf{IS SR} & \textbf{OOS SR} & \textbf{Full SR} & \textbf{Disposition} \\
+\midrule
+H1 (Microstructure) & Cross-Asset Overnight vs.\ Intraday Momentum & 12 & 0.60 & 0.12 & 0.34 & Rejected (OOS decay) \\
+H2 (Macro Regime)   & Real-Yield / Breakeven / Credit OAS Sign Mapping & 10 & 0.84 & 0.24 & 0.57 & Rejected (2023--26 break) \\
+H3 (Implied Vol)    & VIX--MOVE Implied-Vol Regime Risk Parity & 10 & 0.66 & 0.36 & 0.51 & Rejected (weak OOS) \\
+H4 (Calendar/Flow)  & Turn-of-Month Equity Inflows ($T{-}1..T{+}2$) & 4  & 0.03 & 0.26 & 0.14 & Rejected (no edge) \\
+H4 (Calendar/Flow)  & Post-Rebalance $T+1$ Snapback Sleeve & 4  & 0.88 & 0.02 & 0.54 & Excluded (post-16 decay) \\
+\midrule
+\textbf{Pillar 1 (Selected)} & Signed Path Efficiency Cross-Asset Trend (\texttt{SPE-LO}) & 12 & \textbf{0.74} & \textbf{0.79} & \textbf{0.77} & \textbf{Retained (3.7$\times$ falsif.)} \\
+\textbf{Pillar 2 (Selected)} & Month-End Rebalancing Flow Push (\texttt{MERF}, $T{-}4..T$) & 12 & \textbf{0.77} & \textbf{0.85} & \textbf{0.79} & \textbf{Retained (0.01 $R^2$, OOU)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Data Provenance and 100\% Reproducibility Instructions}
+{\small
+Every empirical table, econometric test, and figure in this paper can be reproduced identically on a standard CPU workstation (Python~3.12, \texttt{numpy}, \texttt{pandas}, \texttt{scipy}, \texttt{statsmodels}, \texttt{matplotlib}, \texttt{yfinance}) using our deterministic repository:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item \texttt{python} \nolinkurl{scripts/01_download_data.py} --- Downloads all 36 Yahoo Finance ETF/index series, 15 FRED daily macro series, and 4 Kenneth French factor archives into \texttt{data/} and writes SHA-256 hashes to \nolinkurl{data/manifest_sha256.json} (55 files; sample prefixes: \texttt{SPY} \texttt{4d722b3a2fa2}, \texttt{TLT} \texttt{3cf467aabe06}, \texttt{IEF} \texttt{112a31f28cf2}, \texttt{LQD} \texttt{e1b00f405164}, \texttt{GLD} \texttt{2adb128807f7}, \texttt{DBC} \texttt{9391968c9925}).
+  \item \texttt{python} \nolinkurl{scripts/07_full_research_pipeline.py} --- Runs all backtests, causal 50/50 risk-parity combinations, 5,000-replication circular block bootstraps (seed \texttt{20270101}), Bailey--L\'opez de Prado DSR audits, Newey--West HAC eight-factor spanning regressions, crisis/macro regime splits, 70-cell parameter surfaces, TC breakevens, and ADV capacity tables into \nolinkurl{outputs/master_results.json} and \nolinkurl{outputs/*.csv}.
+  \item \texttt{python} \nolinkurl{scripts/08_generate_figures.py} --- Renders all six 300~DPI vector PDF and PNG figures into \nolinkurl{paper/figures/}.
+  \item \texttt{tectonic} \nolinkurl{paper/quantpedia_2027_paper.tex} --- Compiles this manuscript directly to \nolinkurl{paper/quantpedia_2027_paper.pdf}.
+\end{enumerate}
+\noindent Alternatively, \texttt{python} \nolinkurl{run_all.py} runs the offline verification pipeline (Steps~2--3) from the cached SHA-256-verified datasets in under two minutes on CPU.\par}
+
+\end{document}
